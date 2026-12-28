@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Crect x='16' y='16' width='32' height='32' rx='5' fill='none' stroke='white' stroke-width='4'/%3E%3Crect x='25' y='25' width='14' height='14' rx='2' fill='white'/%3E%3Cpath d='M24 8v8M32 8v8M40 8v8M24 48v8M32 48v8M40 48v8M8 24h8M8 32h8M8 40h8M48 24h8M48 32h8M48 40h8' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>1.2.4 Data storage — GCSE OCR Computer Science</title>
+<script>
+(function () {
+  var theme = null;
+  try {
+    var p = new URLSearchParams(location.search).get('theme');
+    if (p === 'dark' || p === 'light') theme = p;
+  } catch (e) {}
+  if (!theme) {
+    try { theme = localStorage.getItem('gcsesims-theme'); } catch (e) {}
+  }
+  if (theme !== 'dark' && theme !== 'light') {
+    theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  document.documentElement.dataset.theme = theme;
+})();
+</script>
+<style>
+:root {
+  --bg-grad: radial-gradient(1100px 560px at 8% -12%, #dbe7ff 0%, transparent 60%), radial-gradient(900px 500px at 100% 0%, #e9e1ff 0%, transparent 55%), #eef2f9;
+  --card: #ffffff;
+  --card-2: #f5f8fd;
+  --border: #d8e0ee;
+  --border-strong: #b9c5dc;
+  --text: #172033;
+  --muted: #5b6880;
+  --accent: #4f46e5;
+  --accent-2: #6366f1;
+  --accent-soft: #eef0ff;
+  --accent-contrast: #ffffff;
+  --shadow: 0 8px 24px rgba(23, 32, 51, 0.08);
+  --shadow-hover: 0 14px 34px rgba(23, 32, 51, 0.14);
+  --ok: #15803d;
+  --ok-bg: #e8f8ee;
+  --ok-border: #a7e3bf;
+  --bad: #b91c1c;
+  --bad-bg: #fdecec;
+  --bad-border: #f3bcbc;
+  --warn: #b45309;
+  --warn-bg: #fff7e6;
+  --warn-border: #f3d39b;
+  --info: #1d4ed8;
+  --info-bg: #eaf2ff;
+  --info-border: #b9d3fb;
+  --purple: #6d28d9;
+  --purple-bg: #f3edff;
+  --purple-border: #d8c8fb;
+  --term: #4338ca;
+  --focus: #4f46e5;
+  --node-bg: #ffffff;
+  --node-border: #c9d4e8;
+  --active: #4f46e5;
+  --active-glow: rgba(79, 70, 229, 0.35);
+}
+[data-theme="dark"] {
+  --bg-grad: radial-gradient(1100px 560px at 8% -12%, #1a2547 0%, transparent 60%), radial-gradient(900px 500px at 100% 0%, #241a47 0%, transparent 55%), #0c111d;
+  --card: #141b2c;
+  --card-2: #1a2338;
+  --border: #26324d;
+  --border-strong: #3a4a6e;
+  --text: #e8eefb;
+  --muted: #9aa8c4;
+  --accent: #818cf8;
+  --accent-2: #a5b4fc;
+  --accent-soft: #1e2748;
+  --accent-contrast: #0c111d;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.5);
+  --ok: #4ade80;
+  --ok-bg: #102a1c;
+  --ok-border: #1f5a3a;
+  --bad: #f87171;
+  --bad-bg: #331417;
+  --bad-border: #6b2a30;
+  --warn: #fbbf24;
+  --warn-bg: #2a2110;
+  --warn-border: #5a4517;
+  --info: #60a5fa;
+  --info-bg: #12213d;
+  --info-border: #274a80;
+  --purple: #a78bfa;
+  --purple-bg: #251f45;
+  --purple-border: #4c3a86;
+  --term: #c7d2fe;
+  --focus: #a5b4fc;
+  --node-bg: #182136;
+  --node-border: #33415f;
+  --active: #a5b4fc;
+  --active-glow: rgba(129, 140, 248, 0.45);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg-grad);
+  color: var(--text);
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: not-allowed; opacity: 0.42; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, [role="button"]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+a { color: var(--accent); }
+.app { min-height: 100vh; min-height: 100dvh; width: 100%; display: flex; flex-direction: column; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.topbar { width: 100%; max-width: 920px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px 6px; min-height: 52px; }
+.brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.spec-badge { font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--border); padding: 4px 7px; border-radius: 999px; white-space: nowrap; }
+.brand h1 { font-size: 16px; margin: 0; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.toggle-btn, .icon-btn { min-height: 44px; min-width: 44px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; font-size: 12px; font-weight: 700; color: var(--text); text-decoration: none; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04); transition: background 0.15s, border-color 0.15s, color 0.15s; user-select: none; -webkit-user-select: none; }
+.toggle-btn.on { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.icon-btn { padding: 0; }
+.icon-btn svg { width: 18px; height: 18px; display: block; }
+[data-theme="light"] .icon-sun { display: none; }
+[data-theme="dark"] .icon-moon { display: none; }
+.stage { width: 100%; max-width: 920px; margin: 0 auto; padding: 0 12px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); padding: 10px; min-width: 0; }
+.card-title { font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.card-title span { font-weight: 600; letter-spacing: 0.01em; text-transform: none; font-size: 10px; opacity: 0.85; }
+.explain-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); padding: 8px 12px 10px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.explain-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.phase-badge { font-size: 10px; font-weight: 800; letter-spacing: 0.05em; padding: 3px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border); white-space: nowrap; }
+.phase-badge.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+.phase-badge.warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+.phase-badge.bad { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-border); }
+.phase-badge.info { background: var(--info-bg); color: var(--info); border-color: var(--info-border); }
+.phase-badge.purple { background: var(--purple-bg); color: var(--purple); border-color: var(--purple-border); }
+.explain-title { font-size: 12px; font-weight: 800; color: var(--text); }
+.status-count { margin-left: auto; font-size: 11px; color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.explain-body { font-size: 13.5px; line-height: 1.45; color: var(--text); }
+.explain-body b { font-weight: 800; }
+.explain-body b.term, .term { color: var(--term); font-weight: 700; }
+.controls { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); min-width: 0; }
+.btn-row { display: flex; gap: 6px; flex: 1 1 auto; min-width: 0; flex-wrap: wrap; }
+.ctrl-btn { flex: 1 1 0; min-width: 0; min-height: 44px; border-radius: 11px; border: 1px solid var(--border); background: var(--card-2); display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 0 6px; font-size: 11.5px; font-weight: 800; color: var(--text); white-space: nowrap; transition: background 0.15s, border-color 0.15s, transform 0.1s; user-select: none; -webkit-user-select: none; }
+.ctrl-btn:active:not(:disabled) { transform: scale(0.97); }
+.ctrl-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.ctrl-btn.playing { background: var(--bad); border-color: var(--bad); color: #fff; }
+.ctrl-btn svg { width: 11px; height: 11px; flex-shrink: 0; }
+.btn { min-height: 44px; padding: 0 14px; border-radius: 11px; border: 1px solid var(--border); background: var(--card-2); font-weight: 800; font-size: 12.5px; color: var(--text); display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; transition: background 0.15s, border-color 0.15s, transform 0.1s; user-select: none; -webkit-user-select: none; }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.btn.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+.btn.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad); }
+.btn.on { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.btn.wide { width: 100%; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--card-2); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.chip.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+.chip.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad); }
+.chip.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+.chip.info { background: var(--info-bg); border-color: var(--info-border); color: var(--info); }
+.chip.purple { background: var(--purple-bg); border-color: var(--purple-border); color: var(--purple); }
+.muted { color: var(--muted); }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+.row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.between { justify-content: space-between; }
+.col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.slider-row { display: flex; align-items: center; gap: 8px; min-height: 44px; min-width: 0; }
+.slider-row label { font-size: 12px; font-weight: 800; color: var(--muted); min-width: 92px; flex-shrink: 0; }
+.slider-row output { font-size: 12px; font-weight: 800; min-width: 58px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+input[type="range"] { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; touch-action: manipulation; }
+input[type="text"], input[type="number"], select { min-height: 44px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 0 10px; font: inherit; font-size: 13px; min-width: 0; max-width: 100%; }
+input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--accent); }
+.tabs { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0; scrollbar-width: none; -ms-overflow-style: none; min-width: 0; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { min-height: 44px; padding: 0 12px; border-radius: 11px; border: 1px solid var(--border); background: var(--card); font-weight: 800; font-size: 12px; white-space: nowrap; color: var(--text); flex-shrink: 0; }
+.tab.on { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.panel[hidden] { display: none; }
+.node { border: 1.5px solid var(--node-border); border-radius: 12px; background: var(--node-bg); padding: 8px 10px; font-size: 12px; font-weight: 700; text-align: center; min-width: 0; transition: border-color 0.15s, box-shadow 0.15s, background 0.15s; }
+.node small { display: block; font-size: 10px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+.node.active { border-color: var(--active); box-shadow: 0 0 0 2px var(--active), 0 0 16px var(--active-glow); }
+.node.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+.node.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad); }
+.node.info { background: var(--info-bg); border-color: var(--info-border); color: var(--info); }
+.node.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+.node.purple { background: var(--purple-bg); border-color: var(--purple-border); color: var(--purple); }
+.node-btn { cursor: pointer; user-select: none; -webkit-user-select: none; min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.arrow-down { width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 10px solid var(--border-strong); margin: 3px auto; }
+.arrow-up { width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-bottom: 10px solid var(--border-strong); margin: 3px auto; }
+.vline { width: 2px; height: 14px; background: var(--border-strong); margin: 0 auto; }
+.quiz-card { display: flex; flex-direction: column; gap: 6px; }
+.quiz-head { display: flex; align-items: center; gap: 6px; }
+.quiz-q { font-size: 13.5px; font-weight: 800; line-height: 1.35; }
+.quiz-opts { display: flex; flex-direction: column; gap: 6px; }
+.quiz-opt { min-height: 44px; text-align: left; padding: 8px 12px; border-radius: 11px; border: 1.5px solid var(--border); background: var(--card-2); font-weight: 700; font-size: 13px; color: var(--text); line-height: 1.3; }
+.quiz-opt.correct { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+.quiz-opt.wrong { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+.quiz-fb { font-size: 12.5px; line-height: 1.4; padding: 8px 10px; border-radius: 10px; background: var(--card-2); font-weight: 600; }
+.quiz-fb[hidden] { display: none; }
+.quiz-fb.ok { background: var(--ok-bg); color: var(--ok); }
+.quiz-fb.bad { background: var(--bad-bg); color: var(--bad); }
+.quiz-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px; }
+.quiz-foot[hidden] { display: none; }
+.quiz-foot .muted { font-size: 11.5px; font-weight: 700; }
+.info-strip { display: flex; align-items: flex-start; gap: 8px; padding: 8px 8px 8px 12px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); min-width: 0; }
+.info-strip[hidden] { display: none; }
+.info-text { flex: 1; min-width: 0; }
+.info-name { display: block; font-size: 12px; font-weight: 800; color: var(--accent); }
+.info-body { display: block; font-size: 12px; line-height: 1.4; color: var(--text); margin-top: 2px; }
+.info-close { width: 44px; height: 44px; flex-shrink: 0; border: 0; background: transparent; font-size: 20px; line-height: 1; color: var(--muted); border-radius: 10px; }
+.table-wrap { overflow-x: auto; max-width: 100%; }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+table.tbl th, table.tbl td { border: 1px solid var(--border); padding: 6px 8px; text-align: center; }
+table.tbl th { background: var(--card-2); font-weight: 800; color: var(--muted); font-size: 11px; }
+table.tbl td.l { text-align: left; }
+table.tbl tr.hl td { background: var(--accent-soft); font-weight: 800; }
+table.tbl tr.ok td { background: var(--ok-bg); }
+table.tbl tr.bad td { background: var(--bad-bg); }
+.bar-track { height: 12px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--border); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.25s ease; }
+.bar-fill.ok { background: var(--ok); }
+.bar-fill.bad { background: var(--bad); }
+.bar-fill.warn { background: var(--warn); }
+.kv { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px dashed var(--border); font-size: 12.5px; }
+.kv:last-child { border-bottom: 0; }
+.kv b { font-weight: 800; }
+.code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 12px; line-height: 1.55; background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.code .ln { display: block; padding: 1px 4px; border-radius: 5px; }
+.code .ln.hl { background: var(--accent-soft); outline: 1px solid var(--accent); }
+.code .ln.err { background: var(--bad-bg); color: var(--bad); }
+.code .ln.ok { background: var(--ok-bg); }
+.code .cm { color: var(--muted); }
+.code .kw { color: var(--purple); font-weight: 700; }
+.code .st { color: var(--ok); }
+.code .nm { color: var(--info); }
+.bits { display: flex; gap: 4px; flex-wrap: wrap; }
+.bit { width: 44px; height: 48px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--card-2); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 17px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; color: var(--text); padding: 0; }
+.bit.on { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.bit.small { width: 32px; height: 36px; font-size: 13px; border-radius: 8px; }
+.bit.lbl { height: auto; padding: 2px 0; font-size: 9px; font-weight: 700; color: var(--muted); border: 0; background: transparent; }
+.bit.lbl.on { background: transparent; color: var(--muted); }
+.pill-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill { min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--card-2); font-weight: 800; font-size: 12px; color: var(--text); display: inline-flex; align-items: center; gap: 5px; }
+.pill.on { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.pill.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+.pill.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad); }
+.pill.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+.pill.info { background: var(--info-bg); border-color: var(--info-border); color: var(--info); }
+.pill.purple { background: var(--purple-bg); border-color: var(--purple-border); color: var(--purple); }
+@media (max-width: 760px) {
+  .topbar { padding: 6px 10px 4px; min-height: 48px; }
+  .stage { padding: 0 8px 12px; gap: 6px; }
+  .card { padding: 8px; border-radius: 14px; }
+  .explain-card { padding: 7px 10px 9px; }
+  .explain-body { font-size: 13px; line-height: 1.4; }
+  .controls { flex-direction: column; align-items: stretch; gap: 4px; padding: 6px 8px; }
+  .grid3, .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .spec-badge { display: none; }
+  .brand h1 { font-size: 14px; }
+  .grid2, .grid3, .grid4 { grid-template-columns: 1fr; }
+  .ctrl-btn { font-size: 10.5px; gap: 2px; }
+  .ctrl-btn svg { width: 10px; height: 10px; }
+  .status-count { font-size: 10px; }
+  .slider-row label { min-width: 76px; font-size: 11px; }
+  .slider-row output { min-width: 48px; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+.bits8 { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+.bit-cell { min-height: 48px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--card-2); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2px 0; color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.bit-cell b { font-size: 16px; font-weight: 800; line-height: 1.1; }
+.bit-cell small { font-size: 8.5px; font-weight: 700; color: var(--muted); line-height: 1; }
+.bit-cell.on { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.bit-cell.on small { color: var(--accent-contrast); opacity: 0.85; }
+.bit-meta { display: flex; justify-content: space-between; font-size: 9.5px; font-weight: 800; color: var(--muted); margin-top: 3px; padding: 0 2px; }
+.add-row { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.add-lbl { font-size: 12px; font-weight: 800; color: var(--muted); width: 16px; flex-shrink: 0; }
+.add-row .bits8 { flex: 1; }
+.conv-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.conv-result { border: 1.5px solid var(--border-strong); border-radius: 12px; background: var(--card-2); padding: 10px; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.conv-result b { color: var(--accent); }
+.field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.field label { font-size: 11px; font-weight: 800; color: var(--muted); }
+.field input, .field select { width: 100%; }
+.pixel-wrap { display: flex; justify-content: center; margin-top: 8px; }
+.pixel-grid { display: grid; gap: 2px; width: 100%; max-width: 320px; }
+.pixel { aspect-ratio: 1; min-height: 34px; border-radius: 6px; border: 1.5px solid var(--border); padding: 0; }
+.pixel.sel { outline: 3px solid var(--accent); outline-offset: 1px; z-index: 1; }
+.wave-wrap { border: 1.5px solid var(--border-strong); border-radius: 12px; background: var(--card-2); padding: 6px; margin-top: 4px; }
+.wave-wrap svg { display: block; width: 100%; height: 120px; }
+@media (max-width: 520px) {
+  .bits8 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .field-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="spec-badge">OCR J277 · 1.2.4</span>
+      <h1>Data storage</h1>
+    </div>
+    <div class="topbar-actions">
+      <a class="icon-btn" href="../" aria-label="All OCR Computer Science sims" title="All sims">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </a>
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Switch to dark theme" title="Toggle light/dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </header>
+  <main class="stage">
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-tab="numbers" type="button">Numbers</button>
+      <button class="tab" data-tab="add" type="button">Add &amp; shift</button>
+      <button class="tab" data-tab="chars" type="button">Characters</button>
+      <button class="tab" data-tab="images" type="button">Images</button>
+      <button class="tab" data-tab="sound" type="button">Sound</button>
+    </div>
+    <section class="card panel" data-panel="numbers">
+      <div class="card-title">Binary ↔ denary ↔ hexadecimal <span>tap bits or type a value</span></div>
+      <div class="bits8" id="numBits"></div>
+      <div class="bit-meta"><span>MSB (most significant bit)</span><span>LSB (least significant bit)</span></div>
+      <div class="field-grid" style="margin-top:8px">
+        <div class="field"><label for="denIn">Denary (0–255)</label><input id="denIn" type="number" min="0" max="255" step="1" value="173"></div>
+        <div class="field"><label for="hexIn">Hexadecimal (00–FF)</label><input id="hexIn" type="text" maxlength="2" value="AD" autocomplete="off" spellcheck="false"></div>
+      </div>
+      <div class="conv-result" id="numResult" style="margin-top:8px"></div>
+    </section>
+    <section class="card panel" data-panel="add" hidden>
+      <div class="card-title">Binary addition <span>up to 8 bits — watch for overflow</span></div>
+      <div class="add-row"><span class="add-lbl">A</span><div class="bits8" id="addA"></div></div>
+      <div class="add-row"><span class="add-lbl">B</span><div class="bits8" id="addB"></div></div>
+      <div class="conv-result" id="addResult" style="margin-top:8px"></div>
+      <div class="card-title" style="margin-top:14px">Binary shifts <span>left = multiply, right = divide</span></div>
+      <div class="bits8" id="shiftBits"></div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="shL" type="button">Shift left ←</button>
+        <button class="btn" id="shR" type="button">Shift right →</button>
+        <button class="btn" id="shReset" type="button">Reset</button>
+      </div>
+      <div class="conv-result" id="shiftResult" style="margin-top:8px"></div>
+    </section>
+    <section class="card panel" data-panel="chars" hidden>
+      <div class="card-title">Characters <span>ASCII and Unicode</span></div>
+      <div class="field"><label for="charIn">Type a character or short word (max 8 characters)</label><input id="charIn" type="text" maxlength="8" value="CAT" autocomplete="off"></div>
+      <div class="table-wrap" style="margin-top:8px"><table class="tbl" id="charTable"></table></div>
+      <div class="slider-row" style="margin-top:8px"><label for="charBits">Bits per character</label><input id="charBits" type="range" min="0" max="2" step="1" value="1"><output id="charBitsOut">8 bits</output></div>
+      <div class="conv-result" id="charResult" style="margin-top:8px"></div>
+    </section>
+    <section class="card panel" data-panel="images" hidden>
+      <div class="card-title">Images <span>pixels, colour depth and resolution</span></div>
+      <div class="row between">
+        <div class="seg" id="imgDepth">
+          <button class="btn" data-cd="1" type="button">1-bit</button>
+          <button class="btn on" data-cd="2" type="button">2-bit</button>
+          <button class="btn" data-cd="4" type="button">4-bit</button>
+        </div>
+        <select id="imgRes" aria-label="Resolution">
+          <option value="4">4 × 4</option>
+          <option value="6" selected>6 × 6</option>
+          <option value="8">8 × 8</option>
+        </select>
+      </div>
+      <div class="pixel-wrap"><div class="pixel-grid" id="pixelGrid"></div></div>
+      <div class="conv-result" id="imgResult" style="margin-top:8px"></div>
+    </section>
+    <section class="card panel" data-panel="sound" hidden>
+      <div class="card-title">Sound <span>sampling an analogue wave</span></div>
+      <div class="wave-wrap"><svg id="waveSvg" viewBox="0 0 320 120" preserveAspectRatio="none" aria-label="Sampled sound wave"></svg></div>
+      <div class="slider-row"><label for="sndRate">Sample rate</label><input id="sndRate" type="range" min="2" max="32" step="1" value="8"><output id="sndRateOut">8 Hz</output></div>
+      <div class="slider-row"><label for="sndDepth">Bit depth</label><input id="sndDepth" type="range" min="0" max="3" step="1" value="1"><output id="sndDepthOut">4-bit</output></div>
+      <div class="slider-row"><label for="sndDur">Duration</label><input id="sndDur" type="range" min="1" max="5" step="1" value="2"><output id="sndDurOut">2 s</output></div>
+      <div class="conv-result" id="sndResult" style="margin-top:8px"></div>
+    </section>
+    <section class="explain-card" aria-live="polite">
+      <div class="explain-head"><span class="phase-badge info" id="exBadge">NUMBERS</span><span class="explain-title" id="exTitle">Binary, denary and hexadecimal</span></div>
+      <div class="explain-body" id="exBody">Computers store data in <b>binary</b> (0s and 1s). An 8-bit binary number can represent denary values <b>0–255</b> or hexadecimal values <b>00–FF</b>.</div>
+    </section>
+    <section class="card quiz-card" id="quiz" aria-label="Quick check quiz"></section>
+  </main>
+</div>
+<script>(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('themeToggle');
+  function upd() {
+    if (!btn) return;
+    var dark = root.dataset.theme === 'dark';
+    btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+  if (btn) btn.addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('gcsesims-theme', next); } catch (e) {}
+    upd();
+  });
+  upd();
+
+  var Sim = {
+    $: function (s, r) { return (r || document).querySelector(s); },
+    $$: function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); },
+    esc: function (s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    },
+    quiz: function (rootEl, questions) {
+      if (!rootEl) return;
+      var i = 0, score = 0, answered = false;
+      function render() {
+        if (i >= questions.length) {
+          rootEl.innerHTML = '<div class="quiz-head"><span class="phase-badge ok">CHECK COMPLETE</span><span class="status-count">' + score + ' / ' + questions.length + '</span></div>' +
+            '<div class="quiz-q">' + (score === questions.length ? 'Full marks — well done!' : 'You scored ' + score + ' out of ' + questions.length + '.') + '</div>' +
+            '<div class="quiz-foot"><span class="muted">' + (score === questions.length ? 'You know this spec point.' : 'Re-read the model above, then try again.') + '</span><button class="btn primary" type="button" data-act="again">Try again</button></div>';
+          return;
+        }
+        var q = questions[i];
+        var html = '<div class="quiz-head"><span class="phase-badge purple">QUICK CHECK</span><span class="status-count">' + (i + 1) + ' / ' + questions.length + '</span></div>';
+        html += '<div class="quiz-q">' + q.q + '</div><div class="quiz-opts">';
+        q.opts.forEach(function (o, k) { html += '<button class="quiz-opt" type="button" data-k="' + k + '">' + o + '</button>'; });
+        html += '</div><div class="quiz-fb" hidden></div><div class="quiz-foot" hidden><span class="muted">Score: ' + score + '</span><button class="btn primary" type="button" data-act="next">Next</button></div>';
+        rootEl.innerHTML = html;
+        answered = false;
+        Sim.$$('.quiz-opt', rootEl).forEach(function (b) {
+          b.addEventListener('click', function () {
+            if (answered) return;
+            answered = true;
+            var k = +b.dataset.k;
+            var ok = k === q.a;
+            if (ok) score++;
+            Sim.$$('.quiz-opt', rootEl).forEach(function (x, idx) {
+              if (idx === q.a) x.classList.add('correct');
+              else if (idx === k) x.classList.add('wrong');
+              x.disabled = true;
+            });
+            var fb = Sim.$('.quiz-fb', rootEl);
+            fb.hidden = false;
+            fb.className = 'quiz-fb ' + (ok ? 'ok' : 'bad');
+            fb.innerHTML = (ok ? '&#10003; Correct. ' : '&#10007; Not quite. ') + (q.why || '');
+            var foot = Sim.$('.quiz-foot', rootEl);
+            foot.hidden = false;
+            Sim.$('.muted', foot).textContent = 'Score: ' + score;
+            Sim.$('[data-act="next"]', foot).textContent = (i === questions.length - 1) ? 'See score' : 'Next';
+          });
+        });
+      }
+      rootEl.addEventListener('click', function (e) {
+        var t = e.target.closest ? e.target.closest('[data-act]') : null;
+        if (!t) return;
+        if (t.dataset.act === 'next') { i++; render(); }
+        if (t.dataset.act === 'again') { i = 0; score = 0; render(); }
+      });
+      render();
+    }
+  };
+  window.Sim = Sim;
+})();</script>
+<script>(function () {
+  var exBadge = Sim.$('#exBadge'), exTitle = Sim.$('#exTitle'), exBody = Sim.$('#exBody');
+  function setEx(badge, cls, title, html) {
+    exBadge.textContent = badge; exBadge.className = 'phase-badge ' + cls;
+    exTitle.textContent = title; exBody.innerHTML = html;
+  }
+  var tabs = Sim.$$('#tabs .tab');
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x) { x.classList.toggle('on', x === t); });
+      Sim.$$('.panel').forEach(function (p) { p.hidden = p.dataset.panel !== t.dataset.tab; });
+      if (t.dataset.tab === 'numbers') setEx('NUMBERS', 'info', 'Binary, denary and hexadecimal', 'An 8-bit binary number can represent denary values <b>0–255</b> or hexadecimal values <b>00–FF</b>. Each hex digit stands for a <b>nibble</b> (4 bits).');
+      if (t.dataset.tab === 'add') setEx('ADD & SHIFT', 'info', 'Binary addition and shifts', 'Add bits from right to left, carrying 1 when a column totals 2 or more. A <b>left shift</b> multiplies by 2 per place; a <b>right shift</b> divides by 2 per place.');
+      if (t.dataset.tab === 'chars') setEx('CHARACTERS', 'info', 'Character sets', 'Each character is stored as a binary code. A <b class="term">character set</b> is the agreed list of codes. With <b>n</b> bits per character you can represent <b>2<sup>n</sup></b> characters.');
+      if (t.dataset.tab === 'images') setEx('IMAGES', 'info', 'Bitmap images', 'An image is a grid of <b class="term">pixels</b>. Each pixel is stored as a binary code for its colour. <b>Colour depth</b> = bits per pixel; <b>resolution</b> = width × height in pixels.');
+      if (t.dataset.tab === 'sound') setEx('SOUND', 'info', 'Sound sampling', 'Analogue sound is sampled at regular intervals and each sample is stored as a binary number. <b>Sample rate</b> = samples per second (Hz); <b>bit depth</b> = bits per sample.');
+    });
+  });
+
+  // ---------------- Numbers
+  var PLACE = [128, 64, 32, 16, 8, 4, 2, 1];
+  var numBits = [1, 0, 1, 0, 1, 1, 0, 1];
+  var numBitsEl = Sim.$('#numBits'), denIn = Sim.$('#denIn'), hexIn = Sim.$('#hexIn'), numResult = Sim.$('#numResult');
+  function bitsVal(arr) { var v = 0; for (var i = 0; i < 8; i++) v += arr[i] * PLACE[i]; return v; }
+  function valToBits(v) { var a = []; for (var i = 0; i < 8; i++) a.push((v >> (7 - i)) & 1); return a; }
+  function renderNumBits() {
+    var h = '';
+    for (var i = 0; i < 8; i++) {
+      h += '<button class="bit-cell' + (numBits[i] ? ' on' : '') + '" type="button" data-i="' + i + '" aria-label="Bit worth ' + PLACE[i] + ', value ' + numBits[i] + '"><b>' + numBits[i] + '</b><small>' + PLACE[i] + '</small></button>';
+    }
+    numBitsEl.innerHTML = h;
+    Sim.$$('.bit-cell', numBitsEl).forEach(function (b) {
+      b.addEventListener('click', function () {
+        numBits[+b.dataset.i] ^= 1;
+        var v = bitsVal(numBits);
+        denIn.value = v; hexIn.value = v.toString(16).toUpperCase().padStart(2, '0');
+        renderNumBits(); renderNumResult();
+      });
+    });
+  }
+  function renderNumResult() {
+    var v = bitsVal(numBits);
+    var bin = numBits.join('');
+    var hi = parseInt(bin.slice(0, 4), 2).toString(16).toUpperCase();
+    var lo = parseInt(bin.slice(4), 2).toString(16).toUpperCase();
+    numResult.innerHTML = '<div><b>' + v + '</b> denary = <b>' + bin.slice(0, 4) + ' ' + bin.slice(4) + '</b> binary = <b>' + hi + lo + '</b> hexadecimal</div>' +
+      '<div class="muted">Nibbles: ' + bin.slice(0, 4) + ' = ' + hi + ' and ' + bin.slice(4) + ' = ' + lo + '. The MSB (128) is on the left; the LSB (1) is on the right.</div>';
+  }
+  denIn.addEventListener('input', function () {
+    var v = parseInt(denIn.value, 10);
+    if (isNaN(v)) return;
+    v = Math.max(0, Math.min(255, v));
+    numBits = valToBits(v);
+    hexIn.value = v.toString(16).toUpperCase().padStart(2, '0');
+    renderNumBits(); renderNumResult();
+  });
+  hexIn.addEventListener('input', function () {
+    var raw = hexIn.value.replace(/[^0-9a-fA-F]/g, '').slice(0, 2).toUpperCase();
+    if (hexIn.value !== raw) hexIn.value = raw;
+    var v = raw ? parseInt(raw, 16) : 0;
+    numBits = valToBits(v);
+    denIn.value = v;
+    renderNumBits(); renderNumResult();
+  });
+  renderNumBits(); renderNumResult();
+
+  // ---------------- Addition
+  var aBits = [0, 0, 0, 0, 1, 1, 0, 1];
+  var bBits = [0, 0, 0, 0, 0, 1, 1, 1];
+  var addAEl = Sim.$('#addA'), addBEl = Sim.$('#addB'), addResult = Sim.$('#addResult');
+  function renderAddRow(el, arr, which) {
+    var h = '';
+    for (var i = 0; i < 8; i++) {
+      h += '<button class="bit-cell' + (arr[i] ? ' on' : '') + '" type="button" data-i="' + i + '" aria-label="Bit worth ' + PLACE[i] + ', value ' + arr[i] + '"><b>' + arr[i] + '</b><small>' + PLACE[i] + '</small></button>';
+    }
+    el.innerHTML = h;
+    Sim.$$('.bit-cell', el).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var arr2 = which === 'a' ? aBits : bBits;
+        arr2[+b.dataset.i] ^= 1;
+        renderAddRow(el, arr2, which); renderAddResult();
+      });
+    });
+  }
+  function renderAddResult() {
+    var a = bitsVal(aBits), b = bitsVal(bBits), sum = a + b;
+    var carry = 0, carries = [0, 0, 0, 0, 0, 0, 0, 0];
+    for (var i = 7; i >= 0; i--) {
+      carries[i] = carry;
+      var s = aBits[i] + bBits[i] + carry;
+      carry = s > 1 ? 1 : 0;
+    }
+    var res = sum & 255;
+    var resBin = res.toString(2).padStart(8, '0');
+    var overflow = sum > 255;
+    var h = '<div class="mono" style="line-height:1.7">' +
+      '&nbsp;&nbsp;carry&nbsp; ' + carries.join('') + (carry ? ' <b>1</b>' : '') + '<br>' +
+      '&nbsp;&nbsp;A&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ' + aBits.join('') + ' = ' + a + '<br>' +
+      '+ B&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ' + bBits.join('') + ' = ' + b + '<br>' +
+      '=&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>' + resBin + '</b> = <b>' + res + '</b></div>';
+    if (overflow) {
+      h += '<div class="quiz-fb bad" style="margin-top:6px"><b>Overflow error!</b> ' + a + ' + ' + b + ' = ' + sum + ', which is more than 255. The true answer needs 9 bits (' + sum.toString(2) + '), so the carry out of the MSB is lost in an 8-bit register, leaving ' + resBin + ' (' + res + ').</div>';
+    } else {
+      h += '<div class="muted" style="margin-top:4px">' + a + ' + ' + b + ' = ' + sum + ' — no overflow: the answer fits in 8 bits.</div>';
+    }
+    addResult.innerHTML = h;
+  }
+  renderAddRow(addAEl, aBits, 'a'); renderAddRow(addBEl, bBits, 'b'); renderAddResult();
+
+  // ---------------- Shifts
+  var shBits = [0, 0, 0, 0, 1, 0, 1, 0];
+  var shOrig = 10, shCount = 0, shDir = '', shLost = 0;
+  var shiftEl = Sim.$('#shiftBits'), shiftResult = Sim.$('#shiftResult');
+  function renderShiftBits() {
+    var h = '';
+    for (var i = 0; i < 8; i++) {
+      h += '<div class="bit-cell' + (shBits[i] ? ' on' : '') + '"><b>' + shBits[i] + '</b><small>' + PLACE[i] + '</small></div>';
+    }
+    shiftEl.innerHTML = h;
+  }
+  function renderShiftResult() {
+    var v = bitsVal(shBits);
+    var h = '<div>Current value: <b>' + shBits.join('') + '</b> = <b>' + v + '</b></div>';
+    if (shCount === 0) {
+      h += '<div class="muted">Tap Shift left or Shift right to shift the bits. Each left shift multiplies by 2; each right shift divides by 2.</div>';
+    } else if (shDir === 'left') {
+      h += '<div class="muted">Shifted left ' + shCount + ' place' + (shCount === 1 ? '' : 's') + ': ' + shOrig + ' × 2<sup>' + shCount + '</sup> = ' + (shOrig * Math.pow(2, shCount)) + (shLost ? ' (a 1 bit was shifted out and lost, so the result is ' + v + ')' : '') + '.</div>';
+    } else {
+      h += '<div class="muted">Shifted right ' + shCount + ' place' + (shCount === 1 ? '' : 's') + ': ' + shOrig + ' ÷ 2<sup>' + shCount + '</sup> = ' + Math.floor(shOrig / Math.pow(2, shCount)) + ' (integer division — any remainder is discarded' + (shLost ? '; a 1 bit was shifted out and lost' : '') + ').</div>';
+    }
+    shiftResult.innerHTML = h;
+  }
+  function doShift(dir) {
+    if (shDir !== dir) { shOrig = bitsVal(shBits); shCount = 0; shLost = 0; shDir = dir; }
+    var lost;
+    if (dir === 'left') { lost = shBits.shift(); shBits.push(0); }
+    else { lost = shBits.pop(); shBits.unshift(0); }
+    shLost += lost; shCount++;
+    renderShiftBits(); renderShiftResult();
+  }
+  Sim.$('#shL').addEventListener('click', function () { doShift('left'); });
+  Sim.$('#shR').addEventListener('click', function () { doShift('right'); });
+  Sim.$('#shReset').addEventListener('click', function () {
+    shBits = [0, 0, 0, 0, 1, 0, 1, 0]; shOrig = 10; shCount = 0; shDir = ''; shLost = 0;
+    renderShiftBits(); renderShiftResult();
+  });
+  renderShiftBits(); renderShiftResult();
+
+  // ---------------- Characters
+  var charIn = Sim.$('#charIn'), charTable = Sim.$('#charTable'), charBits = Sim.$('#charBits'), charBitsOut = Sim.$('#charBitsOut'), charResult = Sim.$('#charResult');
+  var CHAR_BITS = [7, 8, 16];
+  function renderChars() {
+    var s = charIn.value || '';
+    var rows = '';
+    for (var i = 0; i < s.length && i < 8; i++) {
+      var code = s.charCodeAt(i);
+      var bin = code.toString(2).padStart(code > 255 ? 16 : 8, '0');
+      rows += '<tr><td><b>' + Sim.esc(s[i]) + '</b></td><td>' + code + '</td><td class="mono">' + bin + '</td><td class="mono">' + code.toString(16).toUpperCase().padStart(2, '0') + '</td></tr>';
+    }
+    if (!rows) rows = '<tr><td colspan="4" class="muted">Type something to see its character codes.</td></tr>';
+    charTable.innerHTML = '<tr><th>Character</th><th>Denary</th><th>Binary</th><th>Hex</th></tr>' + rows;
+  }
+  function renderCharBits() {
+    var n = CHAR_BITS[+charBits.value];
+    charBitsOut.textContent = n + ' bits';
+    var max = Math.pow(2, n);
+    var name = n === 7 ? 'ASCII (7-bit)' : (n === 8 ? 'ASCII (8-bit, extended)' : 'Unicode (16-bit)');
+    charResult.innerHTML = '<div><b>' + n + ' bits per character → 2<sup>' + n + '</sup> = ' + max.toLocaleString('en-GB') + ' characters</b></div>' +
+      '<div class="muted">' + name + '. Character sets are logically ordered: the code for B is one more than the code for A (65 → 66 → 67).</div>';
+  }
+  charIn.addEventListener('input', renderChars);
+  charBits.addEventListener('input', renderCharBits);
+  renderChars(); renderCharBits();
+
+  // ---------------- Images
+  var PALETTE = ['#111827', '#ffffff', '#ef4444', '#f97316', '#f59e0b', '#eab308', '#84cc16', '#22c55e', '#14b8a6', '#06b6d4', '#3b82f6', '#6366f1', '#8b5cf6', '#d946ef', '#ec4899', '#94a3b8'];
+  var imgCd = 2, imgN = 6, imgPix = [], selPix = 0;
+  var pixelGrid = Sim.$('#pixelGrid'), imgResult = Sim.$('#imgResult'), imgRes = Sim.$('#imgRes');
+  function initPix(n) {
+    imgPix = [];
+    for (var i = 0; i < n * n; i++) imgPix.push((Math.floor(i / n) + (i % n)) % 4);
+    selPix = 0;
+  }
+  function renderPixels() {
+    var cols = Math.pow(2, imgCd);
+    pixelGrid.style.gridTemplateColumns = 'repeat(' + imgN + ', minmax(0, 1fr))';
+    var h = '';
+    for (var i = 0; i < imgPix.length; i++) {
+      var idx = imgPix[i] % cols;
+      h += '<button class="pixel' + (i === selPix ? ' sel' : '') + '" type="button" data-i="' + i + '" style="background:' + PALETTE[idx] + '" aria-label="Pixel ' + (i + 1) + ', colour code ' + idx.toString(2).padStart(imgCd, '0') + '"></button>';
+    }
+    pixelGrid.innerHTML = h;
+    Sim.$$('.pixel', pixelGrid).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var i = +b.dataset.i;
+        if (selPix === i) imgPix[i] = (imgPix[i] + 1) % cols;
+        selPix = i;
+        renderPixels(); renderImgResult();
+      });
+    });
+  }
+  function renderImgResult() {
+    var cols = Math.pow(2, imgCd);
+    var bits = imgN * imgN * imgCd;
+    var bytes = bits / 8;
+    var selIdx = imgPix[selPix] % cols;
+    imgResult.innerHTML = '<div><b>' + imgN + ' × ' + imgN + ' = ' + (imgN * imgN) + ' pixels</b> × <b>' + imgCd + ' bits</b> = <b>' + bits + ' bits = ' + bytes + ' bytes</b></div>' +
+      '<div class="muted">Selected pixel code: <b class="mono">' + selIdx.toString(2).padStart(imgCd, '0') + '</b> (' + selIdx + ' of ' + cols + ' colours). Tap a pixel to select it; tap it again to change its colour.</div>' +
+      '<div class="muted">Metadata: width ' + imgN + ' px, height ' + imgN + ' px, colour depth ' + imgCd + ' bits, file size ' + bytes + ' bytes. Higher colour depth or resolution → better quality but a larger file.</div>';
+  }
+  Sim.$$('#imgDepth .btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      imgCd = +b.dataset.cd;
+      Sim.$$('#imgDepth .btn').forEach(function (x) { x.classList.toggle('on', x === b); });
+      var cols = Math.pow(2, imgCd);
+      for (var i = 0; i < imgPix.length; i++) imgPix[i] = imgPix[i] % cols;
+      renderPixels(); renderImgResult();
+    });
+  });
+  imgRes.addEventListener('change', function () {
+    imgN = +imgRes.value; initPix(imgN); renderPixels(); renderImgResult();
+  });
+  initPix(6); renderPixels(); renderImgResult();
+
+  // ---------------- Sound
+  var DEPTHS = [2, 4, 8, 16];
+  var sndRate = Sim.$('#sndRate'), sndDepth = Sim.$('#sndDepth'), sndDur = Sim.$('#sndDur');
+  var sndRateOut = Sim.$('#sndRateOut'), sndDepthOut = Sim.$('#sndDepthOut'), sndDurOut = Sim.$('#sndDurOut');
+  var waveSvg = Sim.$('#waveSvg'), sndResult = Sim.$('#sndResult');
+  function renderSound() {
+    var rate = +sndRate.value, bd = DEPTHS[+sndDepth.value], dur = +sndDur.value;
+    sndRateOut.textContent = rate + ' Hz';
+    sndDepthOut.textContent = bd + '-bit';
+    sndDurOut.textContent = dur + ' s';
+    var levels = Math.pow(2, bd);
+    var svg = '';
+    var d = '';
+    for (var x = 0; x <= 320; x += 4) {
+      var t = x / 320;
+      var v = Math.sin(2 * Math.PI * 1.5 * t);
+      var y = 60 - v * 45;
+      d += (x === 0 ? 'M' : 'L') + x + ' ' + y.toFixed(1);
+    }
+    svg += '<path d="' + d + '" fill="none" stroke="var(--border-strong)" stroke-width="2" stroke-dasharray="4 4"/>';
+    for (var i = 0; i < rate; i++) {
+      var t2 = i / rate;
+      var v2 = Math.sin(2 * Math.PI * 1.5 * t2);
+      var level = Math.round((v2 + 1) / 2 * (levels - 1));
+      var q = level / (levels - 1) * 2 - 1;
+      var sx = t2 * 320;
+      var sy = 60 - q * 45;
+      svg += '<line x1="' + sx.toFixed(1) + '" y1="60" x2="' + sx.toFixed(1) + '" y2="' + sy.toFixed(1) + '" stroke="var(--accent)" stroke-width="2"/>';
+      svg += '<circle cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) + '" r="4" fill="var(--accent)"/>';
+    }
+    waveSvg.innerHTML = svg;
+    var bits = rate * dur * bd;
+    var bytes = bits / 8;
+    sndResult.innerHTML = '<div><b>' + rate + ' samples/s × ' + dur + ' s × ' + bd + ' bits = ' + bits.toLocaleString('en-GB') + ' bits = ' + bytes.toLocaleString('en-GB') + ' bytes</b></div>' +
+      '<div class="muted">The dashed line is the original analogue wave; the dots are the sampled values, rounded to ' + levels + ' possible levels (' + bd + '-bit). Higher sample rate or bit depth → better playback quality but a larger file.</div>' +
+      '<div class="muted">Demo rates are small so you can see each sample. Real audio uses thousands of Hz, e.g. 44,100 Hz.</div>';
+  }
+  [sndRate, sndDepth, sndDur].forEach(function (el) { el.addEventListener('input', renderSound); });
+  renderSound();
+
+  Sim.quiz(Sim.$('#quiz'), [
+    { q: 'What is the denary value of the binary number 10101101?', opts: ['173', '175', '171', '169'], a: 0, why: '128 + 32 + 8 + 4 + 1 = 173 (hex AD).' },
+    { q: 'What happens when two 8-bit binary numbers add to a value greater than 255?', opts: ['An overflow error occurs because the result needs more than 8 bits', 'The result is stored correctly in 8 bits', 'The CPU converts the answer to hexadecimal', 'The extra bit is added to the next register'], a: 0, why: 'An 8-bit register can only hold 0–255. The carry out of the MSB is lost, so an overflow error occurs.' },
+    { q: 'What does a left binary shift by 2 places do to a denary number?', opts: ['Multiplies it by 4', 'Divides it by 4', 'Adds 2 to it', 'Multiplies it by 2'], a: 0, why: 'Each left shift multiplies by 2, so two left shifts multiply by 2² = 4.' },
+    { q: 'How many different characters can be represented with 8 bits per character?', opts: ['256', '128', '8', '65,536'], a: 0, why: '2⁸ = 256 characters. 7-bit ASCII gives 128; 16-bit Unicode gives 65,536.' },
+    { q: 'What is the effect of increasing colour depth?', opts: ['More colours per pixel, better quality and a larger file', 'Fewer pixels, lower quality and a smaller file', 'More pixels, better quality and a larger file', 'No change to quality or file size'], a: 0, why: 'Colour depth is the number of bits per pixel: more bits → more colours → better quality and a larger file.' },
+    { q: 'What is the effect of increasing the sample rate of a sound recording?', opts: ['More samples per second, better quality and a larger file', 'Fewer samples per second, lower quality and a smaller file', 'More bits per sample, better quality and a larger file', 'No change to quality or file size'], a: 0, why: 'Sample rate is samples per second: more samples → more accurate recording → larger file.' }
+  ]);
+})();</script>
+</body>
+</html>
