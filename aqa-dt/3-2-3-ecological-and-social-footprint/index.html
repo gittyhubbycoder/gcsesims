@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Cpath d='M18 48V18h13a10 10 0 0 1 0 20h-7v10z' fill='none' stroke='white' stroke-width='5' stroke-linejoin='round'/%3E%3Ccircle cx='45' cy='42' r='6' fill='white'/%3E%3C/svg%3E">
+<title>3.2.3 Ecological and social footprint — GCSE Design & Technology</title>
+<script>
+(function () {
+  var theme = null;
+  try {
+    var p = new URLSearchParams(location.search).get('theme');
+    if (p === 'dark' || p === 'light') theme = p;
+  } catch (e) {}
+  if (!theme) {
+    try { theme = localStorage.getItem('gcsesims-theme'); } catch (e) {}
+  }
+  if (theme !== 'dark' && theme !== 'light') {
+    theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  document.documentElement.dataset.theme = theme;
+})();
+</script>
+<style>
+:root {
+  --bg-grad: radial-gradient(1100px 560px at 8% -12%, #dbe7ff 0%, transparent 60%), radial-gradient(900px 500px at 100% 0%, #e9e1ff 0%, transparent 55%), #eef2f9;
+  --card: #ffffff;
+  --card-2: #f5f8fd;
+  --border: #d8e0ee;
+  --border-strong: #b9c5dc;
+  --text: #172033;
+  --muted: #5b6880;
+  --accent: #4f46e5;
+  --accent-2: #6366f1;
+  --accent-soft: #eef0ff;
+  --accent-contrast: #ffffff;
+  --shadow: 0 8px 24px rgba(23, 32, 51, 0.08);
+  --ok: #15803d; --ok-bg: #e8f8ee; --ok-border: #a7e3bf;
+  --bad: #b91c1c; --bad-bg: #fdecec; --bad-border: #f3bcbc;
+  --warn: #b45309; --warn-bg: #fff7e6; --warn-border: #f3d39b;
+  --blue: #1d4ed8; --blue-bg: #eaf2ff; --blue-border: #b9d3fb;
+  --purple: #6d28d9; --purple-bg: #f3edff; --purple-border: #d8c8fb;
+  --teal: #0f766e; --teal-bg: #e6faf6; --teal-border: #a7e3d8;
+  --term: #4338ca;
+  --focus: #4f46e5;
+  --cell: #ffffff;
+  --cell-off: #eef2f9;
+}
+[data-theme="dark"] {
+  --bg-grad: radial-gradient(1100px 560px at 8% -12%, #1a2547 0%, transparent 60%), radial-gradient(900px 500px at 100% 0%, #241a47 0%, transparent 55%), #0c111d;
+  --card: #141b2c;
+  --card-2: #1a2338;
+  --border: #26324d;
+  --border-strong: #3a4a6e;
+  --text: #e8eefb;
+  --muted: #9aa8c4;
+  --accent: #818cf8;
+  --accent-2: #a5b4fc;
+  --accent-soft: #1e2748;
+  --accent-contrast: #0c111d;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --ok: #4ade80; --ok-bg: #102a1c; --ok-border: #1f5a3a;
+  --bad: #f87171; --bad-bg: #331417; --bad-border: #6b2a30;
+  --warn: #fbbf24; --warn-bg: #2a2110; --warn-border: #5a4517;
+  --blue: #60a5fa; --blue-bg: #12213d; --blue-border: #274a80;
+  --purple: #a78bfa; --purple-bg: #1e1b3a; --purple-border: #3c3270;
+  --teal: #2dd4bf; --teal-bg: #0e2a27; --teal-border: #1f5a52;
+  --term: #c7d2fe;
+  --focus: #a5b4fc;
+  --cell: #182136;
+  --cell-off: #131b2d;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg-grad);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: not-allowed; opacity: 0.45; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding-left: 18px; }
+.app { min-height: 100vh; min-height: 100dvh; width: 100%; display: flex; flex-direction: column; }
+.topbar {
+  width: 100%; max-width: 920px; margin: 0 auto; display: flex; align-items: center;
+  justify-content: space-between; gap: 8px; padding: 8px 12px 6px; min-height: 52px;
+}
+.brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.spec-badge {
+  font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--accent); background: var(--accent-soft); border: 1px solid var(--border);
+  padding: 4px 7px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; text-decoration: none;
+}
+.brand h1 { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.icon-btn {
+  min-height: 44px; min-width: 44px; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--card); display: inline-flex; align-items: center; justify-content: center;
+  gap: 6px; padding: 0 10px; font-size: 12px; font-weight: 700; color: var(--text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04); text-decoration: none; user-select: none; -webkit-user-select: none;
+}
+.icon-btn svg { width: 18px; height: 18px; display: block; }
+[data-theme="light"] .icon-sun { display: none; }
+[data-theme="dark"] .icon-moon { display: none; }
+.stage { width: 100%; max-width: 920px; margin: 0 auto; padding: 0 12px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); padding: 10px 12px; min-width: 0; }
+.model-card { border-radius: 18px; display: flex; flex-direction: column; gap: 8px; }
+.mini-title { font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.mini-hint { font-size: 11px; color: var(--muted); font-weight: 600; }
+.pill { display: inline-flex; align-items: center; font-size: 10px; font-weight: 800; letter-spacing: 0.04em; padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border); white-space: nowrap; text-transform: uppercase; }
+.pill.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+.pill.bad { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-border); }
+.pill.warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+.pill.blue { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-border); }
+.pill.purple { background: var(--purple-bg); color: var(--purple); border-color: var(--purple-border); }
+.pill.teal { background: var(--teal-bg); color: var(--teal); border-color: var(--teal-border); }
+.pill.quiz { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+.term { color: var(--term); font-weight: 700; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.btn {
+  min-height: 44px; min-width: 44px; padding: 0 13px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--card-2); color: var(--text);
+  font-weight: 800; font-size: 13px; display: inline-flex; align-items: center; justify-content: center;
+  gap: 6px; transition: background 0.15s, border-color 0.15s, transform 0.1s, color 0.15s;
+  user-select: none; -webkit-user-select: none; line-height: 1.2; text-align: center;
+}
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.btn.on { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.btn.soft { background: var(--card); }
+.btn.ok-on { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+.btn.bad-on { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+.btn.chip { font-size: 12px; padding: 0 11px; min-width: 44px; }
+.explain-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  box-shadow: var(--shadow); padding: 8px 12px 10px; display: flex; flex-direction: column;
+  gap: 5px; min-width: 0;
+}
+.progress { height: 3px; border-radius: 2px; background: var(--card-2); overflow: hidden; }
+.progress-fill { height: 100%; width: 0%; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.25s ease; }
+.explain-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.explain-title { font-size: 12px; font-weight: 800; color: var(--text); }
+.status-count { margin-left: auto; font-size: 11px; color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.explain-body { font-size: 13.5px; line-height: 1.45; color: var(--text); overflow-wrap: anywhere; }
+.explain-body b { font-weight: 800; }
+.controls { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); min-width: 0; }
+.btn-row { display: flex; gap: 6px; flex: 1 1 auto; min-width: 0; }
+.ctrl-btn { flex: 1 1 0; min-width: 0; min-height: 44px; border-radius: 11px; border: 1px solid var(--border); background: var(--card-2); display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 0 6px; font-size: 12px; font-weight: 800; color: var(--text); white-space: nowrap; transition: background 0.15s, border-color 0.15s, transform 0.1s; user-select: none; -webkit-user-select: none; }
+.ctrl-btn:active:not(:disabled) { transform: scale(0.97); }
+.ctrl-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.quiz-card { display: flex; flex-direction: column; gap: 8px; }
+.quiz-head { display: flex; align-items: center; gap: 8px; }
+.quiz-count { margin-left: auto; font-size: 11px; color: var(--muted); font-weight: 700; }
+.q-prompt { font-size: 13.5px; line-height: 1.45; font-weight: 600; overflow-wrap: anywhere; }
+.q-opts { display: flex; flex-direction: column; gap: 6px; }
+.q-opt { justify-content: flex-start; text-align: left; padding: 8px 12px; font-weight: 700; font-size: 13px; }
+.q-opt.correct { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+.q-opt.wrong { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+.q-feedback { font-size: 12.5px; font-weight: 700; padding: 6px 9px; border-radius: 8px; background: var(--card-2); color: var(--muted); line-height: 1.4; }
+.q-feedback[hidden] { display: none; }
+.q-feedback.correct { background: var(--ok-bg); color: var(--ok); }
+.q-feedback.wrong { background: var(--bad-bg); color: var(--bad); }
+.q-next { align-self: flex-start; }
+.q-next[hidden] { display: none; }
+.exp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.exp-groups { padding-bottom: 2px; }
+.exp-items { display: flex; flex-wrap: wrap; gap: 6px; }
+.exp-detail { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.exp-visual { min-width: 0; }
+.exp-visual svg { width: 100%; height: auto; display: block; max-height: 300px; }
+.exp-facts { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 12.5px; line-height: 1.4; }
+.exp-facts li { position: relative; padding-left: 14px; }
+.exp-facts li::before { content: ""; position: absolute; left: 2px; top: 0.55em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.foot { width: 100%; max-width: 920px; margin: 0 auto; padding: 2px 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.foot a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--border-strong); display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
+.foot a:hover { color: var(--accent); }
+.flow { display: flex; flex-direction: column; align-items: center; gap: 0; min-width: 0; }
+.flow-box { width: 100%; max-width: 560px; border: 1.5px solid var(--border-strong); border-radius: 14px; padding: 10px 12px; background: var(--card-2); min-width: 0; }
+.flow-arrow { width: 2px; height: 22px; background: var(--border-strong); position: relative; flex-shrink: 0; }
+.flow-arrow::after { content: ""; position: absolute; left: 50%; bottom: -1px; transform: translateX(-50%); border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 8px solid var(--border-strong); }
+.grid { display: grid; gap: 8px; min-width: 0; }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.stat { border: 1px solid var(--border); border-radius: 12px; padding: 8px; background: var(--card-2); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.stat .k { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.stat .v { font-size: 14px; font-weight: 800; overflow-wrap: anywhere; }
+.bar { height: 10px; border-radius: 6px; background: var(--card-2); border: 1px solid var(--border); overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0%; background: var(--accent); border-radius: 6px; transition: width 0.25s ease, background 0.25s ease; }
+.bar > i.ok { background: var(--ok); }
+.bar > i.bad { background: var(--bad); }
+.bar > i.warn { background: var(--warn); }
+.slider { width: 100%; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; touch-action: manipulation; }
+.slider-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.slider-row .sl-label { font-size: 11.5px; font-weight: 800; color: var(--muted); min-width: 78px; }
+.slider-row .sl-val { font-size: 12px; font-weight: 800; min-width: 62px; text-align: right; font-variant-numeric: tabular-nums; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.kv { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 12.5px; line-height: 1.35; }
+.kv:last-child { border-bottom: 0; }
+.kv .k { color: var(--muted); font-weight: 700; flex-shrink: 0; }
+.kv .v { font-weight: 700; text-align: right; overflow-wrap: anywhere; min-width: 0; }
+.verdict { border-radius: 12px; padding: 8px 10px; border: 1px solid var(--border); background: var(--card-2); font-size: 12.5px; line-height: 1.4; font-weight: 600; }
+.verdict.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+.verdict.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad); }
+.verdict.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+.verdict.info { background: var(--blue-bg); border-color: var(--blue-border); color: var(--blue); }
+.verdict b { font-weight: 800; }
+.box { border: 1.5px solid var(--border-strong); border-radius: 14px; padding: 10px; background: var(--card-2); min-width: 0; }
+.box.title { border-style: dashed; }
+.box h3 { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 6px; }
+.hl { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent), 0 0 16px rgba(79, 70, 229, 0.25); }
+.item-list { display: flex; flex-direction: column; gap: 6px; }
+.item-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); font-size: 12.5px; font-weight: 700; min-width: 0; }
+.item-row span:last-child { color: var(--muted); font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+.check { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; font-size: 13px; font-weight: 700; user-select: none; -webkit-user-select: none; }
+.check input { width: 22px; height: 22px; accent-color: var(--accent); flex-shrink: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 760px) {
+  .topbar { padding: 6px 10px 4px; min-height: 48px; }
+  .stage { padding: 0 8px 12px; gap: 6px; }
+  .card { padding: 8px 10px; border-radius: 14px; }
+  .explain-card { padding: 7px 10px 9px; }
+  .explain-body { font-size: 13px; line-height: 1.4; }
+  .g3, .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .controls { flex-direction: column; align-items: stretch; gap: 6px; padding: 6px 8px; }
+}
+@media (max-width: 420px) {
+  .spec-badge { display: none; }
+  .brand h1 { font-size: 14px; }
+  .g2, .g3, .g4 { grid-template-columns: 1fr; }
+  .slider-row .sl-label { min-width: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .progress-fill, .bar > i, .ctrl-btn { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="spec-badge">AQA 8552 · 3.2.3</span>
+      <h1>Ecological and social footprint</h1>
+    </div>
+    <div class="topbar-actions">
+      <a class="icon-btn" href="../index.html" aria-label="All Design and Technology simulations" title="All D&amp;T sims">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </a>
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Switch to dark theme" title="Toggle light/dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </header>
+  <main class="stage">
+    <section class="card model-card" id="modelCard" aria-label="Ecological and social footprint interactive model">
+<div id="exp"></div>
+    </section>
+    <section class="explain-card" id="explainCard" aria-live="polite">
+      <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="explain-head">
+        <span class="pill" id="phaseBadge">3.2.3</span>
+        <span class="explain-title" id="explainTitle">Ecological and social footprint</span>
+        <span class="status-count" id="statusCount"></span>
+      </div>
+      <div class="explain-body" id="explainBody">Choose a group and tap an issue or action to see how designers reduce their footprint.</div>
+    </section>
+    
+    <section class="card quiz-card" id="quizCard" aria-label="Quick check quiz"></section>
+  </main>
+  <footer class="foot">
+    <span>AQA GCSE Design &amp; Technology · 8552 · 3.2.3</span>
+    <a href="../index.html">← All D&amp;T simulations</a>
+  </footer>
+</div>
+<script>window.__QUIZ__ = [{"q":"Which of the six Rs means not buying a product at all?","opts":["Refuse","Recycle","Repair","Re-use"],"a":0,"hint":"Refusing means saying no to unnecessary items."},{"q":"The distance a product travels from raw material to disposal is called:","opts":["Mileage","Nesting","Density","Tolerance"],"a":0,"hint":"It is part of the product’s carbon footprint."},{"q":"Designing a kettle so that its heating element can be replaced is an example of:","opts":["Repair","Refuse","Recycle","Rethink"],"a":0,"hint":"The product is designed to be fixed rather than replaced."},{"q":"Which of these is an ecological issue caused by extracting metal ores?","opts":["Mining","Farming","Crowdfunding","Digital manufacture"],"a":0,"hint":"Mining scars the landscape and destroys habitats."},{"q":"Which of the six Rs is the most effective way to reduce waste?","opts":["Reduce","Recycle","Re-use","Repair"],"a":0,"hint":"Using less in the first place avoids waste entirely."}];</script>
+<script>(function () {
+  'use strict';
+  var root = document.documentElement;
+  var tbtn = document.getElementById('themeToggle');
+  function updTheme() {
+    if (tbtn) tbtn.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+  if (tbtn) {
+    tbtn.addEventListener('click', function () {
+      var n = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = n;
+      try { localStorage.setItem('gcsesims-theme', n); } catch (e) {}
+      updTheme();
+    });
+  }
+  updTheme();
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function setExplain(o) {
+    if (o.badge !== undefined) { var b = $('#phaseBadge'); if (b) b.textContent = o.badge; }
+    if (o.title !== undefined) { var t = $('#explainTitle'); if (t) t.innerHTML = o.title; }
+    if (o.body !== undefined) { var e = $('#explainBody'); if (e) e.innerHTML = o.body; }
+    if (o.count !== undefined) { var c = $('#statusCount'); if (c) c.textContent = o.count; }
+  }
+  function drawQuiz(mountSel, questions) {
+    var mount = $(mountSel); if (!mount) return;
+    var i = 0;
+    function render() {
+      var q = questions[i], done = false;
+      mount.innerHTML =
+        '<div class="quiz-head"><span class="pill quiz">Quick check</span><span class="quiz-count">Question ' + (i + 1) + ' of ' + questions.length + '</span></div>' +
+        '<div class="q-prompt">' + q.q + '</div>' +
+        '<div class="q-opts" role="group"></div>' +
+        '<div class="q-feedback" role="status" hidden></div>' +
+        '<button class="btn primary q-next" type="button" hidden></button>';
+      var opts = $('.q-opts', mount), fb = $('.q-feedback', mount), next = $('.q-next', mount);
+      q.opts.forEach(function (text, k) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'btn q-opt'; b.innerHTML = text;
+        b.addEventListener('click', function () {
+          if (done) return; done = true;
+          var right = k === q.a;
+          $$('.q-opt', mount).forEach(function (o, j) {
+            if (j === q.a) o.classList.add('correct');
+            if (j === k && !right) o.classList.add('wrong');
+            o.disabled = true;
+          });
+          fb.hidden = false;
+          fb.className = 'q-feedback ' + (right ? 'correct' : 'wrong');
+          fb.innerHTML = (right ? 'Correct. ' : 'Not quite — the answer is <b>' + q.opts[q.a] + '</b>. ') + (q.hint || '');
+          next.hidden = false;
+          next.textContent = i === questions.length - 1 ? 'Finish' : 'Next question';
+        });
+        opts.appendChild(b);
+      });
+      next.addEventListener('click', function () {
+        if (i < questions.length - 1) { i++; render(); }
+        else {
+          mount.innerHTML = '<div class="quiz-head"><span class="pill quiz">Quick check</span></div><div class="q-prompt">Quiz complete.</div><button class="btn primary q-again" type="button">Try again</button>';
+          var a = $('.q-again', mount);
+          if (a) a.addEventListener('click', function () { i = 0; render(); });
+        }
+      });
+    }
+    render();
+  }
+  function explorer(cfg) {
+    var mount = $(cfg.mount); if (!mount) return;
+    var groups = cfg.groups || [{ items: cfg.items || [] }];
+    var gi = cfg.startGroup || 0, ii = 0;
+    function draw() {
+      var g = groups[gi], html = '';
+      if (cfg.title || cfg.hint) {
+        html += '<div class="exp-head"><span class="mini-title">' + (cfg.title || 'Explore') + '</span><span class="mini-hint">' + (cfg.hint || '') + '</span></div>';
+      }
+      if (groups.length > 1) {
+        html += '<div class="chips exp-groups" role="tablist" aria-label="' + (cfg.groupLabel || 'Categories') + '">' + groups.map(function (gr, k) {
+          return '<button type="button" class="btn chip' + (k === gi ? ' on' : '') + '" role="tab" aria-selected="' + (k === gi) + '" data-g="' + k + '">' + gr.label + '</button>';
+        }).join('') + '</div>';
+      }
+      html += '<div class="exp-items" role="group">' + g.items.map(function (it, k) {
+        return '<button type="button" class="btn chip exp-item' + (k === ii ? ' on' : '') + '" data-i="' + k + '">' + it.name + '</button>';
+      }).join('') + '</div><div class="exp-detail"></div>';
+      mount.innerHTML = html;
+      $$('.exp-groups .btn', mount).forEach(function (b) { b.addEventListener('click', function () { gi = +b.dataset.g; ii = 0; draw(); }); });
+      $$('.exp-item', mount).forEach(function (b) { b.addEventListener('click', function () { ii = +b.dataset.i; draw(); }); });
+      var it = g.items[ii], d = $('.exp-detail', mount), h = '';
+      if (it.visual) h += '<div class="exp-visual">' + it.visual + '</div>';
+      if (it.facts && it.facts.length) {
+        h += '<ul class="exp-facts">' + it.facts.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>';
+      }
+      if (it.html) h += it.html;
+      d.innerHTML = h;
+      setExplain({ badge: it.tag || g.label || '', title: it.name, body: it.desc || '', count: '' });
+      if (typeof cfg.onSelect === 'function') cfg.onSelect(it, g, gi, ii);
+    }
+    draw();
+  }
+  function stepper(cfg) {
+    var steps = cfg.steps, i = 0;
+    function draw() {
+      var s = steps[i];
+      var m = $(cfg.mount); if (m) m.innerHTML = s.model || '';
+      setExplain({ badge: s.badge || '', title: s.title || '', body: s.body || '', count: (i + 1) + ' / ' + steps.length });
+      var f = $('#progressFill'); if (f) f.style.width = ((i + 1) / steps.length * 100) + '%';
+      var p = $('#prevBtn'); if (p) p.disabled = i === 0;
+      var n = $('#nextBtn'); if (n) n.textContent = i === steps.length - 1 ? 'Restart' : 'Next step';
+      if (typeof cfg.onStep === 'function') cfg.onStep(s, i);
+    }
+    var p = $('#prevBtn'); if (p) p.addEventListener('click', function () { if (i > 0) { i--; draw(); } });
+    var n = $('#nextBtn'); if (n) n.addEventListener('click', function () { i = (i + 1) % steps.length; draw(); });
+    var r = $('#resetBtn'); if (r) r.addEventListener('click', function () { i = 0; draw(); });
+    draw();
+  }
+  window.DT = { $: $, $$: $$, setExplain: setExplain, quiz: drawQuiz, explorer: explorer, stepper: stepper };
+  if (window.__QUIZ__ && $('#quizCard')) drawQuiz('#quizCard', window.__QUIZ__);
+})();</script>
+<script>DT.explorer({"mount":"#exp","title":"Ecological and social footprint","hint":"Tap an item to inspect it","groupLabel":"Group","groups":[{"label":"Ecological issues","items":[{"name":"Deforestation","tag":"Ecological","desc":"\u003cb class=\"term\">Deforestation\u003c/b> is the permanent removal of forests, often to provide timber, paper and land for farming.","facts":["Destroys habitats and reduces biodiversity.","Reduces the trees that absorb carbon dioxide.","Can cause soil erosion and flooding.","Designers can use FSC-certified timber and recycled paper."]},{"name":"Mining","tag":"Ecological","desc":"\u003cb class=\"term\">Mining\u003c/b> is the extraction of metal ores and minerals from the ground.","facts":["Scars the landscape and destroys habitats.","Uses large amounts of energy and water.","Can pollute rivers and soil with chemicals.","Designers can specify recycled metals."]},{"name":"Drilling","tag":"Ecological","desc":"\u003cb class=\"term\">Drilling\u003c/b> extracts crude oil and natural gas, which are finite resources used for fuels and polymers.","facts":["Releases greenhouse gases when the fuel is burned.","Risk of oil spills that damage ecosystems.","Uses large amounts of energy.","Designers can reduce polymer use and use bio-based or recycled polymers."]},{"name":"Farming","tag":"Ecological","desc":"\u003cb class=\"term\">Farming\u003c/b> provides fibres such as cotton and wool, and materials such as timber and biomass.","facts":["Uses land, water and fertilisers.","Intensive farming can degrade soil and reduce biodiversity.","Animals produce methane (a greenhouse gas).","Designers can specify organic or recycled fibres."]},{"name":"Mileage","tag":"Ecological","desc":"\u003cb class=\"term\">Mileage\u003c/b> is the distance a product travels from raw material source, to manufacture, to distribution, to the user, and finally to disposal.","facts":["Every stage of the journey uses energy and produces carbon.","Longer distances mean a larger carbon footprint.","Designers can use local materials and manufacture closer to the user."]},{"name":"Carbon in manufacture","tag":"Ecological","desc":"\u003cb class=\"term\">Carbon is produced during the manufacture of products\u003c/b> — from extracting raw materials, processing, making and transporting them.","facts":["Burning fossil fuels for energy releases carbon dioxide.","Carbon dioxide is a greenhouse gas that contributes to global warming.","Designers can reduce energy use and choose low-carbon materials."]}]},{"label":"The six Rs","items":[{"name":"Reduce","tag":"6 Rs","desc":"\u003cb class=\"term\">Reduce\u003c/b> means using less material, energy and packaging in the first place.","facts":["Design products that use fewer materials.","Reduce packaging and energy in use.","Reducing is the most effective way to cut waste."]},{"name":"Refuse","tag":"6 Rs","desc":"\u003cb class=\"term\">Refuse\u003c/b> means not buying or using a product or material at all — saying no to unnecessary or harmful items.","facts":["Do not buy single-use or non-recyclable products.","Refuse unnecessary packaging.","Choosing not to purchase is a powerful decision."]},{"name":"Re-use","tag":"6 Rs","desc":"\u003cb class=\"term\">Re-use\u003c/b> means using a product again, either for the same purpose or a new one.","facts":["Re-use glass jars, bottles and bags.","Design products that can be refilled or used again.","Extends the useful life of the product."]},{"name":"Repair","tag":"6 Rs","desc":"\u003cb class=\"term\">Repair\u003c/b> means fixing a broken product instead of throwing it away and replacing it.","facts":["Design products that can be opened and fixed.","Use standard screws instead of glued parts.","Extends product life and reduces waste."]},{"name":"Recycle","tag":"6 Rs","desc":"\u003cb class=\"term\">Recycle\u003c/b> means processing waste materials into new materials or products.","facts":["Recycling paper, glass, metals and some polymers.","Saves raw materials and energy.","Design products that can be easily separated and recycled."]},{"name":"Rethink","tag":"6 Rs","desc":"\u003cb class=\"term\">Rethink\u003c/b> means questioning the way products are designed and used, and finding better solutions.","facts":["Ask: is this product needed? Could it work another way?","Rethinking leads to new, more sustainable designs.","Example: refillable bottles instead of single-use plastic."]}]},{"label":"Social issues","items":[{"name":"Safe working conditions","tag":"Social","desc":"Designers and manufacturers should ensure \u003cb class=\"term\">safe working conditions\u003c/b> for everyone involved in making a product.","facts":["Workers should be protected from hazards and dangerous chemicals.","Fair pay and reasonable hours.","Factories should be safe and well maintained."]},{"name":"Reducing pollution","tag":"Social","desc":"\u003cb class=\"term\">Reducing oceanic and atmospheric pollution\u003c/b> protects people and wildlife.","facts":["Avoid releasing harmful chemicals into rivers, seas and the air.","Reduce plastic waste that ends up in the ocean.","Use cleaner energy and transport."]},{"name":"Negative impact on others","tag":"Social","desc":"Designers should reduce the \u003cb class=\"term\">detrimental (negative) impact on others\u003c/b> — the social footprint of what they make.","facts":["Think about the effect on local communities and users.","Do not create products that harm people’s health or wellbeing.","Consider how materials are sourced and made."]}]}]});
+</script>
+</body>
+</html>
