@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Crect x='16' y='16' width='32' height='32' rx='5' fill='none' stroke='white' stroke-width='4'/%3E%3Crect x='25' y='25' width='14' height='14' rx='2' fill='white'/%3E%3Cpath d='M24 8v8M32 8v8M40 8v8M24 48v8M32 48v8M40 48v8M8 24h8M8 32h8M8 40h8M48 24h8M48 32h8M48 40h8' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>OCR GCSE Computer Science (J277) — GCSE Sims</title>
+<script>
+(function () {
+  var theme = null;
+  try {
+    var p = new URLSearchParams(location.search).get('theme');
+    if (p === 'dark' || p === 'light') theme = p;
+  } catch (e) {}
+  if (!theme) {
+    try { theme = localStorage.getItem('gcsesims-theme'); } catch (e) {}
+  }
+  if (theme !== 'dark' && theme !== 'light') {
+    theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  document.documentElement.dataset.theme = theme;
+})();
+</script>
+<style>
+:root {
+  --bg-grad: radial-gradient(1100px 560px at 8% -12%, #dbe7ff 0%, transparent 60%), radial-gradient(900px 500px at 100% 0%, #e9e1ff 0%, transparent 55%), #eef2f9;
+  --card: #ffffff;
+  --card-2: #f5f8fd;
+  --border: #d8e0ee;
+  --border-strong: #b9c5dc;
+  --text: #172033;
+  --muted: #5b6880;
+  --accent: #4f46e5;
+  --accent-2: #6366f1;
+  --accent-soft: #eef0ff;
+  --accent-contrast: #ffffff;
+  --shadow: 0 8px 24px rgba(23, 32, 51, 0.08);
+  --shadow-hover: 0 14px 34px rgba(23, 32, 51, 0.14);
+  --ok: #15803d;
+  --ok-bg: #e8f8ee;
+  --ok-border: #a7e3bf;
+  --bad: #b91c1c;
+  --bad-bg: #fdecec;
+  --bad-border: #f3bcbc;
+  --warn: #b45309;
+  --warn-bg: #fff7e6;
+  --warn-border: #f3d39b;
+  --info: #1d4ed8;
+  --info-bg: #eaf2ff;
+  --info-border: #b9d3fb;
+  --purple: #6d28d9;
+  --purple-bg: #f3edff;
+  --purple-border: #d8c8fb;
+  --term: #4338ca;
+  --focus: #4f46e5;
+  --node-bg: #ffffff;
+  --node-border: #c9d4e8;
+  --active: #4f46e5;
+  --active-glow: rgba(79, 70, 229, 0.35);
+}
+[data-theme="dark"] {
+  --bg-grad: radial-gradient(1100px 560px at 8% -12%, #1a2547 0%, transparent 60%), radial-gradient(900px 500px at 100% 0%, #241a47 0%, transparent 55%), #0c111d;
+  --card: #141b2c;
+  --card-2: #1a2338;
+  --border: #26324d;
+  --border-strong: #3a4a6e;
+  --text: #e8eefb;
+  --muted: #9aa8c4;
+  --accent: #818cf8;
+  --accent-2: #a5b4fc;
+  --accent-soft: #1e2748;
+  --accent-contrast: #0c111d;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.5);
+  --ok: #4ade80;
+  --ok-bg: #102a1c;
+  --ok-border: #1f5a3a;
+  --bad: #f87171;
+  --bad-bg: #331417;
+  --bad-border: #6b2a30;
+  --warn: #fbbf24;
+  --warn-bg: #2a2110;
+  --warn-border: #5a4517;
+  --info: #60a5fa;
+  --info-bg: #12213d;
+  --info-border: #274a80;
+  --purple: #a78bfa;
+  --purple-bg: #251f45;
+  --purple-border: #4c3a86;
+  --term: #c7d2fe;
+  --focus: #a5b4fc;
+  --node-bg: #182136;
+  --node-border: #33415f;
+  --active: #a5b4fc;
+  --active-glow: rgba(129, 140, 248, 0.45);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg-grad);
+  color: var(--text);
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: not-allowed; opacity: 0.42; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, [role="button"]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+a { color: var(--accent); }
+.app { min-height: 100vh; min-height: 100dvh; width: 100%; display: flex; flex-direction: column; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.topbar { width: 100%; max-width: 920px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px 6px; min-height: 52px; }
+.brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.spec-badge { font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--border); padding: 4px 7px; border-radius: 999px; white-space: nowrap; }
+.brand h1 { font-size: 16px; margin: 0; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.toggle-btn, .icon-btn { min-height: 44px; min-width: 44px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; font-size: 12px; font-weight: 700; color: var(--text); text-decoration: none; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04); transition: background 0.15s, border-color 0.15s, color 0.15s; user-select: none; -webkit-user-select: none; }
+.toggle-btn.on { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.icon-btn { padding: 0; }
+.icon-btn svg { width: 18px; height: 18px; display: block; }
+[data-theme="light"] .icon-sun { display: none; }
+[data-theme="dark"] .icon-moon { display: none; }
+.stage { width: 100%; max-width: 920px; margin: 0 auto; padding: 0 12px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); padding: 10px; min-width: 0; }
+.card-title { font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.card-title span { font-weight: 600; letter-spacing: 0.01em; text-transform: none; font-size: 10px; opacity: 0.85; }
+.explain-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); padding: 8px 12px 10px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.explain-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.phase-badge { font-size: 10px; font-weight: 800; letter-spacing: 0.05em; padding: 3px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border); white-space: nowrap; }
+.phase-badge.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+.phase-badge.warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+.phase-badge.bad { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-border); }
+.phase-badge.info { background: var(--info-bg); color: var(--info); border-color: var(--info-border); }
+.phase-badge.purple { background: var(--purple-bg); color: var(--purple); border-color: var(--purple-border); }
+.explain-title { font-size: 12px; font-weight: 800; color: var(--text); }
+.status-count { margin-left: auto; font-size: 11px; color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.explain-body { font-size: 13.5px; line-height: 1.45; color: var(--text); }
+.explain-body b { font-weight: 800; }
+.explain-body b.term, .term { color: var(--term); font-weight: 700; }
+.controls { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); min-width: 0; }
+.btn-row { display: flex; gap: 6px; flex: 1 1 auto; min-width: 0; flex-wrap: wrap; }
+.ctrl-btn { flex: 1 1 0; min-width: 0; min-height: 44px; border-radius: 11px; border: 1px solid var(--border); background: var(--card-2); display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 0 6px; font-size: 11.5px; font-weight: 800; color: var(--text); white-space: nowrap; transition: background 0.15s, border-color 0.15s, transform 0.1s; user-select: none; -webkit-user-select: none; }
+.ctrl-btn:active:not(:disabled) { transform: scale(0.97); }
+.ctrl-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.ctrl-btn.playing { background: var(--bad); border-color: var(--bad); color: #fff; }
+.ctrl-btn svg { width: 11px; height: 11px; flex-shrink: 0; }
+.btn { min-height: 44px; padding: 0 14px; border-radius: 11px; border: 1px solid var(--border); background: var(--card-2); font-weight: 800; font-size: 12.5px; color: var(--text); display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; transition: background 0.15s, border-color 0.15s, transform 0.1s; user-select: none; -webkit-user-select: none; }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.btn.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+.btn.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad); }
+.btn.on { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.btn.wide { width: 100%; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--card-2); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.chip.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+.chip.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad); }
+.chip.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+.chip.info { background: var(--info-bg); border-color: var(--info-border); color: var(--info); }
+.chip.purple { background: var(--purple-bg); border-color: var(--purple-border); color: var(--purple); }
+.muted { color: var(--muted); }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+.row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.between { justify-content: space-between; }
+.col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.slider-row { display: flex; align-items: center; gap: 8px; min-height: 44px; min-width: 0; }
+.slider-row label { font-size: 12px; font-weight: 800; color: var(--muted); min-width: 92px; flex-shrink: 0; }
+.slider-row output { font-size: 12px; font-weight: 800; min-width: 58px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+input[type="range"] { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; touch-action: manipulation; }
+input[type="text"], input[type="number"], select { min-height: 44px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 0 10px; font: inherit; font-size: 13px; min-width: 0; max-width: 100%; }
+input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--accent); }
+.tabs { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0; scrollbar-width: none; -ms-overflow-style: none; min-width: 0; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { min-height: 44px; padding: 0 12px; border-radius: 11px; border: 1px solid var(--border); background: var(--card); font-weight: 800; font-size: 12px; white-space: nowrap; color: var(--text); flex-shrink: 0; }
+.tab.on { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.panel[hidden] { display: none; }
+.node { border: 1.5px solid var(--node-border); border-radius: 12px; background: var(--node-bg); padding: 8px 10px; font-size: 12px; font-weight: 700; text-align: center; min-width: 0; transition: border-color 0.15s, box-shadow 0.15s, background 0.15s; }
+.node small { display: block; font-size: 10px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+.node.active { border-color: var(--active); box-shadow: 0 0 0 2px var(--active), 0 0 16px var(--active-glow); }
+.node.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+.node.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad); }
+.node.info { background: var(--info-bg); border-color: var(--info-border); color: var(--info); }
+.node.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+.node.purple { background: var(--purple-bg); border-color: var(--purple-border); color: var(--purple); }
+.node-btn { cursor: pointer; user-select: none; -webkit-user-select: none; min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.arrow-down { width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 10px solid var(--border-strong); margin: 3px auto; }
+.arrow-up { width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-bottom: 10px solid var(--border-strong); margin: 3px auto; }
+.vline { width: 2px; height: 14px; background: var(--border-strong); margin: 0 auto; }
+.quiz-card { display: flex; flex-direction: column; gap: 6px; }
+.quiz-head { display: flex; align-items: center; gap: 6px; }
+.quiz-q { font-size: 13.5px; font-weight: 800; line-height: 1.35; }
+.quiz-opts { display: flex; flex-direction: column; gap: 6px; }
+.quiz-opt { min-height: 44px; text-align: left; padding: 8px 12px; border-radius: 11px; border: 1.5px solid var(--border); background: var(--card-2); font-weight: 700; font-size: 13px; color: var(--text); line-height: 1.3; }
+.quiz-opt.correct { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+.quiz-opt.wrong { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+.quiz-fb { font-size: 12.5px; line-height: 1.4; padding: 8px 10px; border-radius: 10px; background: var(--card-2); font-weight: 600; }
+.quiz-fb[hidden] { display: none; }
+.quiz-fb.ok { background: var(--ok-bg); color: var(--ok); }
+.quiz-fb.bad { background: var(--bad-bg); color: var(--bad); }
+.quiz-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px; }
+.quiz-foot[hidden] { display: none; }
+.quiz-foot .muted { font-size: 11.5px; font-weight: 700; }
+.info-strip { display: flex; align-items: flex-start; gap: 8px; padding: 8px 8px 8px 12px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); min-width: 0; }
+.info-strip[hidden] { display: none; }
+.info-text { flex: 1; min-width: 0; }
+.info-name { display: block; font-size: 12px; font-weight: 800; color: var(--accent); }
+.info-body { display: block; font-size: 12px; line-height: 1.4; color: var(--text); margin-top: 2px; }
+.info-close { width: 44px; height: 44px; flex-shrink: 0; border: 0; background: transparent; font-size: 20px; line-height: 1; color: var(--muted); border-radius: 10px; }
+.table-wrap { overflow-x: auto; max-width: 100%; }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+table.tbl th, table.tbl td { border: 1px solid var(--border); padding: 6px 8px; text-align: center; }
+table.tbl th { background: var(--card-2); font-weight: 800; color: var(--muted); font-size: 11px; }
+table.tbl td.l { text-align: left; }
+table.tbl tr.hl td { background: var(--accent-soft); font-weight: 800; }
+table.tbl tr.ok td { background: var(--ok-bg); }
+table.tbl tr.bad td { background: var(--bad-bg); }
+.bar-track { height: 12px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--border); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.25s ease; }
+.bar-fill.ok { background: var(--ok); }
+.bar-fill.bad { background: var(--bad); }
+.bar-fill.warn { background: var(--warn); }
+.kv { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px dashed var(--border); font-size: 12.5px; }
+.kv:last-child { border-bottom: 0; }
+.kv b { font-weight: 800; }
+.code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 12px; line-height: 1.55; background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.code .ln { display: block; padding: 1px 4px; border-radius: 5px; }
+.code .ln.hl { background: var(--accent-soft); outline: 1px solid var(--accent); }
+.code .ln.err { background: var(--bad-bg); color: var(--bad); }
+.code .ln.ok { background: var(--ok-bg); }
+.code .cm { color: var(--muted); }
+.code .kw { color: var(--purple); font-weight: 700; }
+.code .st { color: var(--ok); }
+.code .nm { color: var(--info); }
+.bits { display: flex; gap: 4px; flex-wrap: wrap; }
+.bit { width: 44px; height: 48px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--card-2); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 17px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; color: var(--text); padding: 0; }
+.bit.on { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.bit.small { width: 32px; height: 36px; font-size: 13px; border-radius: 8px; }
+.bit.lbl { height: auto; padding: 2px 0; font-size: 9px; font-weight: 700; color: var(--muted); border: 0; background: transparent; }
+.bit.lbl.on { background: transparent; color: var(--muted); }
+.pill-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill { min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--card-2); font-weight: 800; font-size: 12px; color: var(--text); display: inline-flex; align-items: center; gap: 5px; }
+.pill.on { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.pill.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+.pill.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad); }
+.pill.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+.pill.info { background: var(--info-bg); border-color: var(--info-border); color: var(--info); }
+.pill.purple { background: var(--purple-bg); border-color: var(--purple-border); color: var(--purple); }
+@media (max-width: 760px) {
+  .topbar { padding: 6px 10px 4px; min-height: 48px; }
+  .stage { padding: 0 8px 12px; gap: 6px; }
+  .card { padding: 8px; border-radius: 14px; }
+  .explain-card { padding: 7px 10px 9px; }
+  .explain-body { font-size: 13px; line-height: 1.4; }
+  .controls { flex-direction: column; align-items: stretch; gap: 4px; padding: 6px 8px; }
+  .grid3, .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .spec-badge { display: none; }
+  .brand h1 { font-size: 14px; }
+  .grid2, .grid3, .grid4 { grid-template-columns: 1fr; }
+  .ctrl-btn { font-size: 10.5px; gap: 2px; }
+  .ctrl-btn svg { width: 10px; height: 10px; }
+  .status-count { font-size: 10px; }
+  .slider-row label { min-width: 76px; font-size: 11px; }
+  .slider-row output { min-width: 48px; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+.wrap { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 16px; }
+.topbar { max-width: 980px; padding: 10px 16px 4px; }
+.logo { width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: var(--accent-contrast); display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; letter-spacing: -0.02em; flex-shrink: 0; }
+.brand-name { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
+.hero { padding: 14px 0 16px; }
+.hero h1 { margin: 0 0 8px; font-size: clamp(24px, 4.2vw, 36px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 850; }
+.hero h1 span { color: var(--accent); }
+.hero p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); max-width: 660px; }
+.hero .row { margin-top: 10px; }
+.paper { margin: 0 0 18px; }
+.paper-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 0 0 8px; }
+.paper-head h2 { margin: 0; font-size: 18px; font-weight: 850; letter-spacing: -0.02em; }
+.paper-head span { font-size: 12px; color: var(--muted); font-weight: 600; }
+.topic { margin: 0 0 14px; }
+.topic-head { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; flex-wrap: wrap; }
+.topic-head h3 { margin: 0; font-size: 14px; font-weight: 800; }
+.topic-head .count { font-size: 11px; color: var(--muted); font-weight: 700; }
+.sim-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.sim-card { display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: 16px; background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow); text-decoration: none; color: inherit; transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease; min-width: 0; }
+.sim-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); border-color: var(--accent); }
+.sim-card .spec-badge { align-self: flex-start; }
+.sim-card h4 { margin: 0; font-size: 14px; font-weight: 800; line-height: 1.25; }
+.sim-card p { margin: 0; font-size: 12px; line-height: 1.4; color: var(--muted); flex: 1; }
+.sim-card .go { font-size: 12px; font-weight: 800; color: var(--accent); }
+.foot { padding: 6px 0 26px; font-size: 12px; color: var(--muted); text-align: center; }
+@media (max-width: 520px) {
+  .wrap { padding: 0 10px; }
+  .topbar { padding: 8px 10px 4px; }
+  .sim-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">CS</span>
+      <span class="brand-name">GCSE Sims</span>
+      <span class="spec-badge">OCR J277</span>
+    </div>
+    <div class="topbar-actions">
+      <a class="icon-btn" href="../" aria-label="All subjects" title="All subjects">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+      </a>
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Switch to dark theme" title="Toggle light/dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <h1>OCR GCSE <span>Computer Science</span> (J277)</h1>
+      <p>Interactive sims for every spec point of OCR J277 — Computer systems (J277/01) and Computational thinking, algorithms and programming (J277/02). Each sim is self-contained and works offline.</p>
+      <div class="row"><span class="chip info">26 spec points</span><span class="chip">Paper 1 · 1.1–1.6</span><span class="chip">Paper 2 · 2.1–2.5</span></div>
+    </section>
+    <section class="paper"><div class="paper-head"><h2>Component 01 — Computer systems</h2><span>J277/01 · 50% of GCSE</span></div><div class="topic"><div class="topic-head"><h3>1.1 System architecture</h3><span class="count">3 sims</span></div><div class="sim-grid"><a class="sim-card" href="1-1-1-cpu-architecture/"><span class="spec-badge">1.1.1</span><h4>Architecture of the CPU</h4><p>Step through the fetch–decode–execute cycle and see how the CPU components, registers and buses work together.</p><span class="go">Open sim →</span></a><a class="sim-card" href="1-1-2-cpu-performance/"><span class="spec-badge">1.1.2</span><h4>CPU performance</h4><p>Change clock speed, cache size and number of cores and see how each affects performance.</p><span class="go">Open sim →</span></a><a class="sim-card" href="1-1-3-embedded-systems/"><span class="spec-badge">1.1.3</span><h4>Embedded systems</h4><p>Sort devices into embedded systems and general-purpose computers, and learn their typical characteristics.</p><span class="go">Open sim →</span></a></div></div><div class="topic"><div class="topic-head"><h3>1.2 Memory and storage</h3><span class="count">5 sims</span></div><div class="sim-grid"><a class="sim-card" href="1-2-1-primary-storage/"><span class="spec-badge">1.2.1</span><h4>Primary storage (memory)</h4><p>Compare RAM and ROM, then watch virtual memory move data between RAM and secondary storage.</p><span class="go">Open sim →</span></a><a class="sim-card" href="1-2-2-secondary-storage/"><span class="spec-badge">1.2.2</span><h4>Secondary storage</h4><p>Compare optical, magnetic and solid-state storage, then pick the best type for different jobs.</p><span class="go">Open sim →</span></a><a class="sim-card" href="1-2-3-units/"><span class="spec-badge">1.2.3</span><h4>Units and file sizes</h4><p>Convert between data units and calculate the size of text, image and sound files.</p><span class="go">Open sim →</span></a><a class="sim-card" href="1-2-4-data-storage/"><span class="spec-badge">1.2.4</span><h4>Data storage</h4><p>Explore binary, hexadecimal, binary addition and shifts, characters, images and sound.</p><span class="go">Open sim →</span></a><a class="sim-card" href="1-2-5-compression/"><span class="spec-badge">1.2.5</span><h4>Compression</h4><p>Compare lossy and lossless compression on an image and a text file, then choose the right type for each job.</p><span class="go">Open sim →</span></a></div></div><div class="topic"><div class="topic-head"><h3>1.3 Computer networks, connections and protocols</h3><span class="count">2 sims</span></div><div class="sim-grid"><a class="sim-card" href="1-3-1-networks-topologies/"><span class="spec-badge">1.3.1</span><h4>Networks and topologies</h4><p>Compare LANs and WANs, explore network hardware, test star and mesh topologies, and follow a DNS lookup.</p><span class="go">Open sim →</span></a><a class="sim-card" href="1-3-2-wired-wireless-protocols/"><span class="spec-badge">1.3.2</span><h4>Wired and wireless networks, protocols and layers</h4><p>Compare Ethernet, Wi-Fi and Bluetooth, explore IP and MAC addresses, encryption, protocols and layers.</p><span class="go">Open sim →</span></a></div></div><div class="topic"><div class="topic-head"><h3>1.4 Network security</h3><span class="count">2 sims</span></div><div class="sim-grid"><a class="sim-card" href="1-4-1-threats/"><span class="spec-badge">1.4.1</span><h4>Threats to computer systems and networks</h4><p>Explore malware, social engineering, brute-force, denial of service, data interception and SQL injection, then identify each attack.</p><span class="go">Open sim →</span></a><a class="sim-card" href="1-4-2-preventing-vulnerabilities/"><span class="spec-badge">1.4.2</span><h4>Identifying and preventing vulnerabilities</h4><p>Explore seven prevention methods and match each threat to the best defence.</p><span class="go">Open sim →</span></a></div></div><div class="topic"><div class="topic-head"><h3>1.5 Systems software</h3><span class="count">2 sims</span></div><div class="sim-grid"><a class="sim-card" href="1-5-1-operating-systems/"><span class="spec-badge">1.5.1</span><h4>Operating systems</h4><p>Explore the five main functions of an operating system: UI, memory management, peripherals, users and files.</p><span class="go">Open sim →</span></a><a class="sim-card" href="1-5-2-utility-software/"><span class="spec-badge">1.5.2</span><h4>Utility software</h4><p>Try encryption, defragmentation and data compression, and see the housekeeping tasks they perform.</p><span class="go">Open sim →</span></a></div></div><div class="topic"><div class="topic-head"><h3>1.6 Ethical, legal, cultural and environmental impacts of digital technology</h3><span class="count">1 sim</span></div><div class="sim-grid"><a class="sim-card" href="1-6-1-ethical-legal-cultural-environmental/"><span class="spec-badge">1.6.1</span><h4>Ethical, legal, cultural and environmental impact</h4><p>Explore ethical, legal, cultural, environmental and privacy issues, the key legislation and software licences.</p><span class="go">Open sim →</span></a></div></div></section><section class="paper"><div class="paper-head"><h2>Component 02 — Computational thinking, algorithms and programming</h2><span>J277/02 · 50% of GCSE</span></div><div class="topic"><div class="topic-head"><h3>2.1 Algorithms</h3><span class="count">3 sims</span></div><div class="sim-grid"><a class="sim-card" href="2-1-1-computational-thinking/"><span class="spec-badge">2.1.1</span><h4>Computational thinking</h4><p>Practise decomposition, abstraction and algorithmic thinking with three interactive tasks.</p><span class="go">Open sim →</span></a><a class="sim-card" href="2-1-2-designing-algorithms/"><span class="spec-badge">2.1.2</span><h4>Designing, creating and refining algorithms</h4><p>Classify inputs, processes and outputs, step through a trace table, explore flowchart symbols and spot errors.</p><span class="go">Open sim →</span></a><a class="sim-card" href="2-1-3-searching-sorting/"><span class="spec-badge">2.1.3</span><h4>Searching and sorting algorithms</h4><p>Step through linear search, binary search, bubble sort, insertion sort and merge sort on a live array.</p><span class="go">Open sim →</span></a></div></div><div class="topic"><div class="topic-head"><h3>2.2 Programming fundamentals</h3><span class="count">3 sims</span></div><div class="sim-grid"><a class="sim-card" href="2-2-1-programming-fundamentals/"><span class="spec-badge">2.2.1</span><h4>Programming fundamentals</h4><p>Try arithmetic, comparison and Boolean operators, then step through sequence, selection and iteration.</p><span class="go">Open sim →</span></a><a class="sim-card" href="2-2-2-data-types/"><span class="spec-badge">2.2.2</span><h4>Data types</h4><p>Sort values into the five data types and see how casting changes a value's type.</p><span class="go">Open sim →</span></a><a class="sim-card" href="2-2-3-additional-techniques/"><span class="spec-badge">2.2.3</span><h4>Additional programming techniques</h4><p>Manipulate strings, explore 1D and 2D arrays and records, build SQL queries and trace local and global variables.</p><span class="go">Open sim →</span></a></div></div><div class="topic"><div class="topic-head"><h3>2.3 Producing robust programs</h3><span class="count">2 sims</span></div><div class="sim-grid"><a class="sim-card" href="2-3-1-defensive-design/"><span class="spec-badge">2.3.1</span><h4>Defensive design</h4><p>Test input validation, try a login with limited attempts, and compare maintainable and poor code.</p><span class="go">Open sim →</span></a><a class="sim-card" href="2-3-2-testing/"><span class="spec-badge">2.3.2</span><h4>Testing</h4><p>Classify normal, boundary, invalid and erroneous test data, build a test plan and spot syntax and logic errors.</p><span class="go">Open sim →</span></a></div></div><div class="topic"><div class="topic-head"><h3>2.4 Boolean logic</h3><span class="count">1 sim</span></div><div class="sim-grid"><a class="sim-card" href="2-4-1-boolean-logic/"><span class="spec-badge">2.4.1</span><h4>Boolean logic</h4><p>Toggle inputs on AND, OR and NOT logic circuits, see the output live and complete the truth table.</p><span class="go">Open sim →</span></a></div></div><div class="topic"><div class="topic-head"><h3>2.5 Programming languages and Integrated Development Environments</h3><span class="count">2 sims</span></div><div class="sim-grid"><a class="sim-card" href="2-5-1-languages/"><span class="spec-badge">2.5.1</span><h4>Languages and translators</h4><p>Compare high-level and low-level languages, then step through how a compiler and an interpreter work.</p><span class="go">Open sim →</span></a><a class="sim-card" href="2-5-2-ide/"><span class="spec-badge">2.5.2</span><h4>The Integrated Development Environment (IDE)</h4><p>Use a mock IDE to see what the editor, error diagnostics, translator and run-time environment do.</p><span class="go">Open sim →</span></a></div></div></section>
+    <div class="foot">OCR J277 · Built for GCSE revision · Works offline</div>
+  </main>
+</div>
+<script>(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('themeToggle');
+  function upd() {
+    if (!btn) return;
+    var dark = root.dataset.theme === 'dark';
+    btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+  if (btn) btn.addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('gcsesims-theme', next); } catch (e) {}
+    upd();
+  });
+  upd();
+
+  var Sim = {
+    $: function (s, r) { return (r || document).querySelector(s); },
+    $$: function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); },
+    esc: function (s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    },
+    quiz: function (rootEl, questions) {
+      if (!rootEl) return;
+      var i = 0, score = 0, answered = false;
+      function render() {
+        if (i >= questions.length) {
+          rootEl.innerHTML = '<div class="quiz-head"><span class="phase-badge ok">CHECK COMPLETE</span><span class="status-count">' + score + ' / ' + questions.length + '</span></div>' +
+            '<div class="quiz-q">' + (score === questions.length ? 'Full marks — well done!' : 'You scored ' + score + ' out of ' + questions.length + '.') + '</div>' +
+            '<div class="quiz-foot"><span class="muted">' + (score === questions.length ? 'You know this spec point.' : 'Re-read the model above, then try again.') + '</span><button class="btn primary" type="button" data-act="again">Try again</button></div>';
+          return;
+        }
+        var q = questions[i];
+        var html = '<div class="quiz-head"><span class="phase-badge purple">QUICK CHECK</span><span class="status-count">' + (i + 1) + ' / ' + questions.length + '</span></div>';
+        html += '<div class="quiz-q">' + q.q + '</div><div class="quiz-opts">';
+        q.opts.forEach(function (o, k) { html += '<button class="quiz-opt" type="button" data-k="' + k + '">' + o + '</button>'; });
+        html += '</div><div class="quiz-fb" hidden></div><div class="quiz-foot" hidden><span class="muted">Score: ' + score + '</span><button class="btn primary" type="button" data-act="next">Next</button></div>';
+        rootEl.innerHTML = html;
+        answered = false;
+        Sim.$$('.quiz-opt', rootEl).forEach(function (b) {
+          b.addEventListener('click', function () {
+            if (answered) return;
+            answered = true;
+            var k = +b.dataset.k;
+            var ok = k === q.a;
+            if (ok) score++;
+            Sim.$$('.quiz-opt', rootEl).forEach(function (x, idx) {
+              if (idx === q.a) x.classList.add('correct');
+              else if (idx === k) x.classList.add('wrong');
+              x.disabled = true;
+            });
+            var fb = Sim.$('.quiz-fb', rootEl);
+            fb.hidden = false;
+            fb.className = 'quiz-fb ' + (ok ? 'ok' : 'bad');
+            fb.innerHTML = (ok ? '&#10003; Correct. ' : '&#10007; Not quite. ') + (q.why || '');
+            var foot = Sim.$('.quiz-foot', rootEl);
+            foot.hidden = false;
+            Sim.$('.muted', foot).textContent = 'Score: ' + score;
+            Sim.$('[data-act="next"]', foot).textContent = (i === questions.length - 1) ? 'See score' : 'Next';
+          });
+        });
+      }
+      rootEl.addEventListener('click', function (e) {
+        var t = e.target.closest ? e.target.closest('[data-act]') : null;
+        if (!t) return;
+        if (t.dataset.act === 'next') { i++; render(); }
+        if (t.dataset.act === 'again') { i = 0; score = 0; render(); }
+      });
+      render();
+    }
+  };
+  window.Sim = Sim;
+})();</script>
+</body>
+</html>

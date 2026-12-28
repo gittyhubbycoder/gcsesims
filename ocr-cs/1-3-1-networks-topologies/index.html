@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Crect x='16' y='16' width='32' height='32' rx='5' fill='none' stroke='white' stroke-width='4'/%3E%3Crect x='25' y='25' width='14' height='14' rx='2' fill='white'/%3E%3Cpath d='M24 8v8M32 8v8M40 8v8M24 48v8M32 48v8M40 48v8M8 24h8M8 32h8M8 40h8M48 24h8M48 32h8M48 40h8' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>1.3.1 Networks and topologies — GCSE OCR Computer Science</title>
+<script>
+(function () {
+  var theme = null;
+  try {
+    var p = new URLSearchParams(location.search).get('theme');
+    if (p === 'dark' || p === 'light') theme = p;
+  } catch (e) {}
+  if (!theme) {
+    try { theme = localStorage.getItem('gcsesims-theme'); } catch (e) {}
+  }
+  if (theme !== 'dark' && theme !== 'light') {
+    theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  document.documentElement.dataset.theme = theme;
+})();
+</script>
+<style>
+:root {
+  --bg-grad: radial-gradient(1100px 560px at 8% -12%, #dbe7ff 0%, transparent 60%), radial-gradient(900px 500px at 100% 0%, #e9e1ff 0%, transparent 55%), #eef2f9;
+  --card: #ffffff;
+  --card-2: #f5f8fd;
+  --border: #d8e0ee;
+  --border-strong: #b9c5dc;
+  --text: #172033;
+  --muted: #5b6880;
+  --accent: #4f46e5;
+  --accent-2: #6366f1;
+  --accent-soft: #eef0ff;
+  --accent-contrast: #ffffff;
+  --shadow: 0 8px 24px rgba(23, 32, 51, 0.08);
+  --shadow-hover: 0 14px 34px rgba(23, 32, 51, 0.14);
+  --ok: #15803d;
+  --ok-bg: #e8f8ee;
+  --ok-border: #a7e3bf;
+  --bad: #b91c1c;
+  --bad-bg: #fdecec;
+  --bad-border: #f3bcbc;
+  --warn: #b45309;
+  --warn-bg: #fff7e6;
+  --warn-border: #f3d39b;
+  --info: #1d4ed8;
+  --info-bg: #eaf2ff;
+  --info-border: #b9d3fb;
+  --purple: #6d28d9;
+  --purple-bg: #f3edff;
+  --purple-border: #d8c8fb;
+  --term: #4338ca;
+  --focus: #4f46e5;
+  --node-bg: #ffffff;
+  --node-border: #c9d4e8;
+  --active: #4f46e5;
+  --active-glow: rgba(79, 70, 229, 0.35);
+}
+[data-theme="dark"] {
+  --bg-grad: radial-gradient(1100px 560px at 8% -12%, #1a2547 0%, transparent 60%), radial-gradient(900px 500px at 100% 0%, #241a47 0%, transparent 55%), #0c111d;
+  --card: #141b2c;
+  --card-2: #1a2338;
+  --border: #26324d;
+  --border-strong: #3a4a6e;
+  --text: #e8eefb;
+  --muted: #9aa8c4;
+  --accent: #818cf8;
+  --accent-2: #a5b4fc;
+  --accent-soft: #1e2748;
+  --accent-contrast: #0c111d;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.5);
+  --ok: #4ade80;
+  --ok-bg: #102a1c;
+  --ok-border: #1f5a3a;
+  --bad: #f87171;
+  --bad-bg: #331417;
+  --bad-border: #6b2a30;
+  --warn: #fbbf24;
+  --warn-bg: #2a2110;
+  --warn-border: #5a4517;
+  --info: #60a5fa;
+  --info-bg: #12213d;
+  --info-border: #274a80;
+  --purple: #a78bfa;
+  --purple-bg: #251f45;
+  --purple-border: #4c3a86;
+  --term: #c7d2fe;
+  --focus: #a5b4fc;
+  --node-bg: #182136;
+  --node-border: #33415f;
+  --active: #a5b4fc;
+  --active-glow: rgba(129, 140, 248, 0.45);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg-grad);
+  color: var(--text);
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: not-allowed; opacity: 0.42; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, [role="button"]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+a { color: var(--accent); }
+.app { min-height: 100vh; min-height: 100dvh; width: 100%; display: flex; flex-direction: column; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.topbar { width: 100%; max-width: 920px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px 6px; min-height: 52px; }
+.brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.spec-badge { font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--border); padding: 4px 7px; border-radius: 999px; white-space: nowrap; }
+.brand h1 { font-size: 16px; margin: 0; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.toggle-btn, .icon-btn { min-height: 44px; min-width: 44px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; font-size: 12px; font-weight: 700; color: var(--text); text-decoration: none; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04); transition: background 0.15s, border-color 0.15s, color 0.15s; user-select: none; -webkit-user-select: none; }
+.toggle-btn.on { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.icon-btn { padding: 0; }
+.icon-btn svg { width: 18px; height: 18px; display: block; }
+[data-theme="light"] .icon-sun { display: none; }
+[data-theme="dark"] .icon-moon { display: none; }
+.stage { width: 100%; max-width: 920px; margin: 0 auto; padding: 0 12px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); padding: 10px; min-width: 0; }
+.card-title { font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.card-title span { font-weight: 600; letter-spacing: 0.01em; text-transform: none; font-size: 10px; opacity: 0.85; }
+.explain-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); padding: 8px 12px 10px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.explain-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.phase-badge { font-size: 10px; font-weight: 800; letter-spacing: 0.05em; padding: 3px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border); white-space: nowrap; }
+.phase-badge.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+.phase-badge.warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+.phase-badge.bad { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-border); }
+.phase-badge.info { background: var(--info-bg); color: var(--info); border-color: var(--info-border); }
+.phase-badge.purple { background: var(--purple-bg); color: var(--purple); border-color: var(--purple-border); }
+.explain-title { font-size: 12px; font-weight: 800; color: var(--text); }
+.status-count { margin-left: auto; font-size: 11px; color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.explain-body { font-size: 13.5px; line-height: 1.45; color: var(--text); }
+.explain-body b { font-weight: 800; }
+.explain-body b.term, .term { color: var(--term); font-weight: 700; }
+.controls { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); min-width: 0; }
+.btn-row { display: flex; gap: 6px; flex: 1 1 auto; min-width: 0; flex-wrap: wrap; }
+.ctrl-btn { flex: 1 1 0; min-width: 0; min-height: 44px; border-radius: 11px; border: 1px solid var(--border); background: var(--card-2); display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 0 6px; font-size: 11.5px; font-weight: 800; color: var(--text); white-space: nowrap; transition: background 0.15s, border-color 0.15s, transform 0.1s; user-select: none; -webkit-user-select: none; }
+.ctrl-btn:active:not(:disabled) { transform: scale(0.97); }
+.ctrl-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.ctrl-btn.playing { background: var(--bad); border-color: var(--bad); color: #fff; }
+.ctrl-btn svg { width: 11px; height: 11px; flex-shrink: 0; }
+.btn { min-height: 44px; padding: 0 14px; border-radius: 11px; border: 1px solid var(--border); background: var(--card-2); font-weight: 800; font-size: 12.5px; color: var(--text); display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; transition: background 0.15s, border-color 0.15s, transform 0.1s; user-select: none; -webkit-user-select: none; }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.btn.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+.btn.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad); }
+.btn.on { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.btn.wide { width: 100%; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--card-2); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.chip.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+.chip.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad); }
+.chip.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+.chip.info { background: var(--info-bg); border-color: var(--info-border); color: var(--info); }
+.chip.purple { background: var(--purple-bg); border-color: var(--purple-border); color: var(--purple); }
+.muted { color: var(--muted); }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+.row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.between { justify-content: space-between; }
+.col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.slider-row { display: flex; align-items: center; gap: 8px; min-height: 44px; min-width: 0; }
+.slider-row label { font-size: 12px; font-weight: 800; color: var(--muted); min-width: 92px; flex-shrink: 0; }
+.slider-row output { font-size: 12px; font-weight: 800; min-width: 58px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+input[type="range"] { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; touch-action: manipulation; }
+input[type="text"], input[type="number"], select { min-height: 44px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 0 10px; font: inherit; font-size: 13px; min-width: 0; max-width: 100%; }
+input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--accent); }
+.tabs { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0; scrollbar-width: none; -ms-overflow-style: none; min-width: 0; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { min-height: 44px; padding: 0 12px; border-radius: 11px; border: 1px solid var(--border); background: var(--card); font-weight: 800; font-size: 12px; white-space: nowrap; color: var(--text); flex-shrink: 0; }
+.tab.on { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.panel[hidden] { display: none; }
+.node { border: 1.5px solid var(--node-border); border-radius: 12px; background: var(--node-bg); padding: 8px 10px; font-size: 12px; font-weight: 700; text-align: center; min-width: 0; transition: border-color 0.15s, box-shadow 0.15s, background 0.15s; }
+.node small { display: block; font-size: 10px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+.node.active { border-color: var(--active); box-shadow: 0 0 0 2px var(--active), 0 0 16px var(--active-glow); }
+.node.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+.node.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad); }
+.node.info { background: var(--info-bg); border-color: var(--info-border); color: var(--info); }
+.node.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+.node.purple { background: var(--purple-bg); border-color: var(--purple-border); color: var(--purple); }
+.node-btn { cursor: pointer; user-select: none; -webkit-user-select: none; min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.arrow-down { width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 10px solid var(--border-strong); margin: 3px auto; }
+.arrow-up { width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-bottom: 10px solid var(--border-strong); margin: 3px auto; }
+.vline { width: 2px; height: 14px; background: var(--border-strong); margin: 0 auto; }
+.quiz-card { display: flex; flex-direction: column; gap: 6px; }
+.quiz-head { display: flex; align-items: center; gap: 6px; }
+.quiz-q { font-size: 13.5px; font-weight: 800; line-height: 1.35; }
+.quiz-opts { display: flex; flex-direction: column; gap: 6px; }
+.quiz-opt { min-height: 44px; text-align: left; padding: 8px 12px; border-radius: 11px; border: 1.5px solid var(--border); background: var(--card-2); font-weight: 700; font-size: 13px; color: var(--text); line-height: 1.3; }
+.quiz-opt.correct { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+.quiz-opt.wrong { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+.quiz-fb { font-size: 12.5px; line-height: 1.4; padding: 8px 10px; border-radius: 10px; background: var(--card-2); font-weight: 600; }
+.quiz-fb[hidden] { display: none; }
+.quiz-fb.ok { background: var(--ok-bg); color: var(--ok); }
+.quiz-fb.bad { background: var(--bad-bg); color: var(--bad); }
+.quiz-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px; }
+.quiz-foot[hidden] { display: none; }
+.quiz-foot .muted { font-size: 11.5px; font-weight: 700; }
+.info-strip { display: flex; align-items: flex-start; gap: 8px; padding: 8px 8px 8px 12px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); min-width: 0; }
+.info-strip[hidden] { display: none; }
+.info-text { flex: 1; min-width: 0; }
+.info-name { display: block; font-size: 12px; font-weight: 800; color: var(--accent); }
+.info-body { display: block; font-size: 12px; line-height: 1.4; color: var(--text); margin-top: 2px; }
+.info-close { width: 44px; height: 44px; flex-shrink: 0; border: 0; background: transparent; font-size: 20px; line-height: 1; color: var(--muted); border-radius: 10px; }
+.table-wrap { overflow-x: auto; max-width: 100%; }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+table.tbl th, table.tbl td { border: 1px solid var(--border); padding: 6px 8px; text-align: center; }
+table.tbl th { background: var(--card-2); font-weight: 800; color: var(--muted); font-size: 11px; }
+table.tbl td.l { text-align: left; }
+table.tbl tr.hl td { background: var(--accent-soft); font-weight: 800; }
+table.tbl tr.ok td { background: var(--ok-bg); }
+table.tbl tr.bad td { background: var(--bad-bg); }
+.bar-track { height: 12px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--border); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.25s ease; }
+.bar-fill.ok { background: var(--ok); }
+.bar-fill.bad { background: var(--bad); }
+.bar-fill.warn { background: var(--warn); }
+.kv { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px dashed var(--border); font-size: 12.5px; }
+.kv:last-child { border-bottom: 0; }
+.kv b { font-weight: 800; }
+.code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 12px; line-height: 1.55; background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.code .ln { display: block; padding: 1px 4px; border-radius: 5px; }
+.code .ln.hl { background: var(--accent-soft); outline: 1px solid var(--accent); }
+.code .ln.err { background: var(--bad-bg); color: var(--bad); }
+.code .ln.ok { background: var(--ok-bg); }
+.code .cm { color: var(--muted); }
+.code .kw { color: var(--purple); font-weight: 700; }
+.code .st { color: var(--ok); }
+.code .nm { color: var(--info); }
+.bits { display: flex; gap: 4px; flex-wrap: wrap; }
+.bit { width: 44px; height: 48px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--card-2); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 17px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; color: var(--text); padding: 0; }
+.bit.on { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.bit.small { width: 32px; height: 36px; font-size: 13px; border-radius: 8px; }
+.bit.lbl { height: auto; padding: 2px 0; font-size: 9px; font-weight: 700; color: var(--muted); border: 0; background: transparent; }
+.bit.lbl.on { background: transparent; color: var(--muted); }
+.pill-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill { min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--card-2); font-weight: 800; font-size: 12px; color: var(--text); display: inline-flex; align-items: center; gap: 5px; }
+.pill.on { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.pill.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+.pill.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad); }
+.pill.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+.pill.info { background: var(--info-bg); border-color: var(--info-border); color: var(--info); }
+.pill.purple { background: var(--purple-bg); border-color: var(--purple-border); color: var(--purple); }
+@media (max-width: 760px) {
+  .topbar { padding: 6px 10px 4px; min-height: 48px; }
+  .stage { padding: 0 8px 12px; gap: 6px; }
+  .card { padding: 8px; border-radius: 14px; }
+  .explain-card { padding: 7px 10px 9px; }
+  .explain-body { font-size: 13px; line-height: 1.4; }
+  .controls { flex-direction: column; align-items: stretch; gap: 4px; padding: 6px 8px; }
+  .grid3, .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .spec-badge { display: none; }
+  .brand h1 { font-size: 14px; }
+  .grid2, .grid3, .grid4 { grid-template-columns: 1fr; }
+  .ctrl-btn { font-size: 10.5px; gap: 2px; }
+  .ctrl-btn svg { width: 10px; height: 10px; }
+  .status-count { font-size: 10px; }
+  .slider-row label { min-width: 76px; font-size: 11px; }
+  .slider-row output { min-width: 48px; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+.net-diagram { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+.net-node { width: 100%; }
+.net-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.net-conn { display: flex; justify-content: center; gap: 40px; }
+.topo-wrap { border: 1.5px solid var(--border-strong); border-radius: 12px; background: var(--card-2); padding: 6px; }
+.topo-wrap svg { display: block; width: 100%; height: auto; max-height: 240px; }
+.pros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.pros > div { border: 1px solid var(--border); border-radius: 10px; background: var(--card-2); padding: 8px 10px; font-size: 12px; line-height: 1.45; }
+.pros b { display: block; font-size: 11px; margin-bottom: 3px; }
+.pros .plus b { color: var(--ok); }
+.pros .minus b { color: var(--bad); }
+.pros ul { margin: 0; padding-left: 16px; }
+.dns-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.dns-box { min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.dns-box small { font-size: 9.5px; }
+.dns-url { text-align: center; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; margin: 0 auto 8px; display: inline-block; }
+@media (max-width: 520px) { .pros { grid-template-columns: 1fr; } .dns-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="spec-badge">OCR J277 · 1.3.1</span>
+      <h1>Networks and topologies</h1>
+    </div>
+    <div class="topbar-actions">
+      <a class="icon-btn" href="../" aria-label="All OCR Computer Science sims" title="All sims">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </a>
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Switch to dark theme" title="Toggle light/dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </header>
+  <main class="stage">
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-tab="lan" type="button">LAN &amp; WAN</button>
+      <button class="tab" data-tab="topo" type="button">Topologies</button>
+      <button class="tab" data-tab="dns" type="button">Internet &amp; DNS</button>
+    </div>
+    <section class="card panel" data-panel="lan">
+      <div class="card-title">LAN vs WAN <span>compare the two types of network</span></div>
+      <div class="table-wrap">
+        <table class="tbl">
+          <tr><th></th><th>LAN</th><th>WAN</th></tr>
+          <tr><td class="l"><b>Area</b></td><td>Small — one building or site</td><td>Large — a country or the world</td></tr>
+          <tr><td class="l"><b>Owned by</b></td><td>The organisation (e.g. a school)</td><td>Uses infrastructure leased from telecoms companies</td></tr>
+          <tr><td class="l"><b>Speed / cost</b></td><td>High speed, low cost</td><td>Lower speed, higher cost</td></tr>
+          <tr><td class="l"><b>Example</b></td><td>A school's computer network</td><td>The Internet; a bank's branch network</td></tr>
+        </table>
+      </div>
+      <div class="card-title" style="margin-top:12px">Hardware in a LAN <span>tap each box to see its job</span></div>
+      <div class="net-diagram">
+        <button class="node node-btn net-node" data-hw="internet" type="button"><b>Internet (WAN)</b><small>a worldwide collection of networks</small></button>
+        <div class="vline"></div>
+        <button class="node node-btn net-node" data-hw="router" type="button"><b>Router</b><small>connects the LAN to the WAN</small></button>
+        <div class="vline"></div>
+        <button class="node node-btn net-node" data-hw="switch" type="button"><b>Switch</b><small>connects devices in the LAN</small></button>
+        <div class="net-conn"><div class="vline"></div><div class="vline"></div></div>
+        <div class="net-split">
+          <button class="node node-btn" data-hw="wap" type="button"><b>Wireless access point</b><small>connects wireless devices</small></button>
+          <button class="node node-btn" data-hw="nic" type="button"><b>NIC + cable</b><small>lets a device join the network</small></button>
+        </div>
+      </div>
+      <div class="info-strip" id="hwInfo" style="margin-top:8px" hidden>
+        <div class="info-text"><span class="info-name" id="hwName"></span><span class="info-body" id="hwBody"></span></div>
+      </div>
+      <div class="card-title" style="margin-top:12px">What affects network performance?</div>
+      <div class="row"><span class="chip info">Number of devices connected</span><span class="chip info">Bandwidth (capacity of the connection)</span><span class="chip info">Wired vs wireless</span><span class="chip info">Interference</span></div>
+    </section>
+    <section class="card panel" data-panel="topo" hidden>
+      <div class="card-title">Star and mesh topologies <span>break a link to test reliability</span></div>
+      <div class="seg" id="topoSeg">
+        <button class="btn on" data-topo="star" type="button">Star</button>
+        <button class="btn" data-topo="mesh" type="button">Mesh</button>
+      </div>
+      <div class="topo-wrap" style="margin-top:8px"><svg id="topoSvg" viewBox="0 0 320 230" role="img" aria-label="Network topology diagram"></svg></div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn primary" id="failBtn" type="button">Fail a link</button>
+        <button class="btn" id="restoreBtn" type="button">Restore all</button>
+      </div>
+      <div class="quiz-fb" id="topoFb" style="margin-top:8px"></div>
+      <div class="pros" id="topoPros"></div>
+    </section>
+    <section class="card panel" data-panel="dns" hidden>
+      <div class="card-title">How a URL becomes a web page <span>step through a DNS lookup</span></div>
+      <div style="text-align:center"><span class="dns-url" id="dnsUrl">www.school.org</span></div>
+      <div class="dns-grid">
+        <div class="node dns-box" id="dnsClient"><b>Client</b><small>browser on your device</small></div>
+        <div class="node dns-box" id="dnsServer"><b>DNS server</b><small>domain name → IP address</small></div>
+        <div class="node dns-box" id="dnsWeb"><b>Web server</b><small>hosts the website</small></div>
+      </div>
+      <div class="conv-result" id="dnsResult" style="margin-top:8px;border:1.5px solid var(--border-strong);border-radius:12px;background:var(--card-2);padding:10px;font-size:13px;line-height:1.5"></div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="dnsBack" type="button">Back</button>
+        <button class="btn primary" id="dnsNext" type="button">Next →</button>
+        <button class="btn" id="dnsReset" type="button">Reset</button>
+        <span class="muted" id="dnsCount" style="margin-left:auto;font-size:11.5px;font-weight:700">0 / 5</span>
+      </div>
+    </section>
+    <section class="explain-card" aria-live="polite">
+      <div class="explain-head"><span class="phase-badge info" id="exBadge">NETWORKS</span><span class="explain-title" id="exTitle">LANs and WANs</span></div>
+      <div class="explain-body" id="exBody">A <b class="term">LAN</b> (Local Area Network) covers a small area such as one building. A <b class="term">WAN</b> (Wide Area Network) covers a large area; the Internet is the largest WAN — a worldwide collection of computer networks.</div>
+    </section>
+    <section class="card quiz-card" id="quiz" aria-label="Quick check quiz"></section>
+  </main>
+</div>
+<script>(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('themeToggle');
+  function upd() {
+    if (!btn) return;
+    var dark = root.dataset.theme === 'dark';
+    btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+  if (btn) btn.addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('gcsesims-theme', next); } catch (e) {}
+    upd();
+  });
+  upd();
+
+  var Sim = {
+    $: function (s, r) { return (r || document).querySelector(s); },
+    $$: function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); },
+    esc: function (s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    },
+    quiz: function (rootEl, questions) {
+      if (!rootEl) return;
+      var i = 0, score = 0, answered = false;
+      function render() {
+        if (i >= questions.length) {
+          rootEl.innerHTML = '<div class="quiz-head"><span class="phase-badge ok">CHECK COMPLETE</span><span class="status-count">' + score + ' / ' + questions.length + '</span></div>' +
+            '<div class="quiz-q">' + (score === questions.length ? 'Full marks — well done!' : 'You scored ' + score + ' out of ' + questions.length + '.') + '</div>' +
+            '<div class="quiz-foot"><span class="muted">' + (score === questions.length ? 'You know this spec point.' : 'Re-read the model above, then try again.') + '</span><button class="btn primary" type="button" data-act="again">Try again</button></div>';
+          return;
+        }
+        var q = questions[i];
+        var html = '<div class="quiz-head"><span class="phase-badge purple">QUICK CHECK</span><span class="status-count">' + (i + 1) + ' / ' + questions.length + '</span></div>';
+        html += '<div class="quiz-q">' + q.q + '</div><div class="quiz-opts">';
+        q.opts.forEach(function (o, k) { html += '<button class="quiz-opt" type="button" data-k="' + k + '">' + o + '</button>'; });
+        html += '</div><div class="quiz-fb" hidden></div><div class="quiz-foot" hidden><span class="muted">Score: ' + score + '</span><button class="btn primary" type="button" data-act="next">Next</button></div>';
+        rootEl.innerHTML = html;
+        answered = false;
+        Sim.$$('.quiz-opt', rootEl).forEach(function (b) {
+          b.addEventListener('click', function () {
+            if (answered) return;
+            answered = true;
+            var k = +b.dataset.k;
+            var ok = k === q.a;
+            if (ok) score++;
+            Sim.$$('.quiz-opt', rootEl).forEach(function (x, idx) {
+              if (idx === q.a) x.classList.add('correct');
+              else if (idx === k) x.classList.add('wrong');
+              x.disabled = true;
+            });
+            var fb = Sim.$('.quiz-fb', rootEl);
+            fb.hidden = false;
+            fb.className = 'quiz-fb ' + (ok ? 'ok' : 'bad');
+            fb.innerHTML = (ok ? '&#10003; Correct. ' : '&#10007; Not quite. ') + (q.why || '');
+            var foot = Sim.$('.quiz-foot', rootEl);
+            foot.hidden = false;
+            Sim.$('.muted', foot).textContent = 'Score: ' + score;
+            Sim.$('[data-act="next"]', foot).textContent = (i === questions.length - 1) ? 'See score' : 'Next';
+          });
+        });
+      }
+      rootEl.addEventListener('click', function (e) {
+        var t = e.target.closest ? e.target.closest('[data-act]') : null;
+        if (!t) return;
+        if (t.dataset.act === 'next') { i++; render(); }
+        if (t.dataset.act === 'again') { i = 0; score = 0; render(); }
+      });
+      render();
+    }
+  };
+  window.Sim = Sim;
+})();</script>
+<script>(function () {
+  var exBadge = Sim.$('#exBadge'), exTitle = Sim.$('#exTitle'), exBody = Sim.$('#exBody');
+  function setEx(badge, cls, title, html) { exBadge.textContent = badge; exBadge.className = 'phase-badge ' + cls; exTitle.textContent = title; exBody.innerHTML = html; }
+  var tabs = Sim.$$('#tabs .tab');
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x) { x.classList.toggle('on', x === t); });
+      Sim.$$('.panel').forEach(function (p) { p.hidden = p.dataset.panel !== t.dataset.tab; });
+      if (t.dataset.tab === 'lan') setEx('NETWORKS', 'info', 'LANs and WANs', 'A <b class="term">LAN</b> (Local Area Network) covers a small area such as one building. A <b class="term">WAN</b> (Wide Area Network) covers a large area; the Internet is the largest WAN — a worldwide collection of computer networks.');
+      if (t.dataset.tab === 'topo') setEx('TOPOLOGIES', 'info', 'Star and mesh topologies', 'A <b class="term">star</b> topology connects every device to a central switch. A <b class="term">mesh</b> topology connects devices to each other with multiple routes.');
+      if (t.dataset.tab === 'dns') setEx('INTERNET', 'info', 'DNS and the web', 'The <b class="term">DNS</b> (Domain Name System) is made up of many Domain Name Servers. It translates a domain name / URL into an IP address so the browser can contact the right web server.');
+    });
+  });
+
+  // ---------------- Hardware
+  var HW = {
+    internet: ['Internet (WAN)', 'The Internet is a worldwide collection of computer networks. A WAN covers a large geographical area and uses infrastructure leased from telecoms companies.'],
+    router: ['Router', 'A router connects different networks together (e.g. your LAN to the Internet) and directs data packets to their destination.'],
+    switch: ['Switch', 'A switch connects devices within a LAN. It receives data from one device and forwards it only to the intended device.'],
+    wap: ['Wireless access point (WAP)', 'A WAP connects wireless devices (e.g. laptops and phones using Wi-Fi) to the wired LAN.'],
+    nic: ['NIC (Network Interface Controller/Card)', 'A NIC is the hardware inside a device that lets it connect to a network. It has a unique MAC address and connects to the transmission media (copper cable, fibre or wireless).']
+  };
+  var hwInfo = Sim.$('#hwInfo'), hwName = Sim.$('#hwName'), hwBody = Sim.$('#hwBody');
+  Sim.$$('[data-hw]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var d = HW[b.dataset.hw];
+      Sim.$$('[data-hw]').forEach(function (x) { x.classList.toggle('active', x === b); });
+      hwName.textContent = d[0]; hwBody.textContent = d[1];
+      hwInfo.hidden = false;
+    });
+  });
+
+  // ---------------- Topologies
+  var topo = 'star', failIdx = -1;
+  var POS = { A: [58, 48], B: [262, 48], C: [58, 182], D: [262, 182] };
+  var CENTER = [160, 115];
+  var topoSvg = Sim.$('#topoSvg'), topoFb = Sim.$('#topoFb'), topoPros = Sim.$('#topoPros');
+  var STAR_LINKS = [['A', 'S'], ['B', 'S'], ['C', 'S'], ['D', 'S']];
+  var MESH_LINKS = [['A', 'B'], ['A', 'C'], ['A', 'D'], ['B', 'C'], ['B', 'D'], ['C', 'D']];
+  function renderTopo() {
+    var links = topo === 'star' ? STAR_LINKS : MESH_LINKS;
+    var svg = '';
+    links.forEach(function (l, i) {
+      var p1 = l[0] === 'S' ? CENTER : POS[l[0]];
+      var p2 = l[1] === 'S' ? CENTER : POS[l[1]];
+      var failed = failIdx === i || (topo === 'star' && failIdx === 4);
+      svg += '<line x1="' + p1[0] + '" y1="' + p1[1] + '" x2="' + p2[0] + '" y2="' + p2[1] + '" stroke="' + (failed ? 'var(--bad)' : 'var(--border-strong)') + '" stroke-width="3" stroke-linecap="round"' + (failed ? ' stroke-dasharray="6 5"' : '') + '/>';
+    });
+    if (topo === 'star') {
+      var swFail = failIdx === 4;
+      svg += '<circle cx="' + CENTER[0] + '" cy="' + CENTER[1] + '" r="23" fill="' + (swFail ? 'var(--bad-bg)' : 'var(--accent-soft)') + '" stroke="' + (swFail ? 'var(--bad)' : 'var(--accent)') + '" stroke-width="2.5"/>';
+      svg += '<text x="' + CENTER[0] + '" y="' + (CENTER[1] + 4) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + (swFail ? 'var(--bad)' : 'var(--accent)') + '">Switch</text>';
+    }
+    ['A', 'B', 'C', 'D'].forEach(function (k) {
+      var p = POS[k];
+      var down = topo === 'star' && (failIdx === 4 || (failIdx >= 0 && failIdx < 4 && STAR_LINKS[failIdx][0] === k));
+      svg += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="20" fill="var(--card)" stroke="' + (down ? 'var(--bad)' : 'var(--accent)') + '" stroke-width="2.5"/>';
+      svg += '<text x="' + p[0] + '" y="' + (p[1] + 5) + '" text-anchor="middle" font-size="14" font-weight="800" fill="var(--text)">' + k + '</text>';
+    });
+    topoSvg.innerHTML = svg;
+    var msg = '';
+    if (topo === 'star') {
+      if (failIdx === 4) msg = 'The central switch failed: the whole star network is down. A star topology has a single point of failure.';
+      else if (failIdx >= 0) msg = 'Link ' + STAR_LINKS[failIdx][0] + '–switch failed: device ' + STAR_LINKS[failIdx][0] + ' is cut off, but the other devices still communicate through the switch.';
+      else msg = 'All links working. Every device connects to the central switch. Tap Fail a link to see what happens.';
+      topoPros.innerHTML = '<div class="plus"><b>Advantages</b><ul><li>Easy to add or remove devices</li><li>If one device or cable fails, the rest still work</li><li>Central management and security at the switch</li></ul></div><div class="minus"><b>Disadvantages</b><ul><li>If the central switch fails, the whole network goes down</li><li>Every device needs its own cable to the switch</li><li>Depends on one central device</li></ul></div>';
+    } else {
+      if (failIdx >= 0) msg = 'Link ' + MESH_LINKS[failIdx][0] + '–' + MESH_LINKS[failIdx][1] + ' failed: data can still travel between them via another device. A mesh has no single point of failure.';
+      else msg = 'All links working. Every device connects to several others. Tap Fail a link to see what happens.';
+      topoPros.innerHTML = '<div class="plus"><b>Advantages</b><ul><li>No single point of failure — data can take another route</li><li>Robust and reliable</li><li>Can be extended easily</li></ul></div><div class="minus"><b>Disadvantages</b><ul><li>Expensive — many cables or wireless links needed</li><li>Difficult to set up and manage</li><li>Each device needs connections to several others</li></ul></div>';
+    }
+    topoFb.textContent = msg;
+    topoFb.className = 'quiz-fb ' + (failIdx >= 0 ? 'bad' : '');
+  }
+  Sim.$$('#topoSeg .btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      topo = b.dataset.topo; failIdx = -1;
+      Sim.$$('#topoSeg .btn').forEach(function (x) { x.classList.toggle('on', x === b); });
+      renderTopo();
+    });
+  });
+  Sim.$('#failBtn').addEventListener('click', function () {
+    var max = topo === 'star' ? 4 : 5;
+    failIdx = failIdx >= max ? 0 : failIdx + 1;
+    renderTopo();
+  });
+  Sim.$('#restoreBtn').addEventListener('click', function () { failIdx = -1; renderTopo(); });
+  renderTopo();
+
+  // ---------------- DNS
+  var DNS_STEPS = [
+    { active: 'client', title: '1. Type a URL', text: 'You type <b>www.school.org</b> into the browser. A URL is easy for humans to remember, but computers need an <b>IP address</b> to find the server.' },
+    { active: 'server', title: '2. Ask a DNS server', text: 'The client asks a <b class="term">DNS server</b> to translate the domain name into an IP address. DNS is made up of many Domain Name Servers.' },
+    { active: 'server', title: '3. DNS returns the IP address', text: 'The DNS server looks up the domain name and returns its IP address, e.g. <b>93.184.216.34</b>.' },
+    { active: 'web', title: '4. Request the web page', text: 'The browser sends a request to the <b>web server</b> at that IP address. The web server hosts the website.' },
+    { active: 'web', title: '5. Web server responds', text: 'The web server sends the web page back to the <b>client</b>, which displays it. The client requests and uses the service; the web server provides it.' }
+  ];
+  var dnsStep = -1;
+  var dnsClient = Sim.$('#dnsClient'), dnsServer = Sim.$('#dnsServer'), dnsWeb = Sim.$('#dnsWeb');
+  var dnsResult = Sim.$('#dnsResult'), dnsCount = Sim.$('#dnsCount'), dnsBack = Sim.$('#dnsBack'), dnsNext = Sim.$('#dnsNext');
+  function renderDns() {
+    [dnsClient, dnsServer, dnsWeb].forEach(function (el) { el.classList.remove('active', 'info', 'ok', 'purple'); });
+    if (dnsStep < 0) {
+      dnsResult.innerHTML = 'Press <b>Next</b> to follow a URL from your browser to the web server and back.';
+      dnsCount.textContent = '0 / ' + DNS_STEPS.length;
+    } else {
+      var s = DNS_STEPS[dnsStep];
+      if (s.active === 'client') dnsClient.classList.add('active');
+      if (s.active === 'server') dnsServer.classList.add('active');
+      if (s.active === 'web') dnsWeb.classList.add('active');
+      dnsResult.innerHTML = '<b>' + s.title + '</b><br>' + s.text;
+      dnsCount.textContent = (dnsStep + 1) + ' / ' + DNS_STEPS.length;
+    }
+    dnsBack.disabled = dnsStep < 0;
+    dnsNext.disabled = dnsStep >= DNS_STEPS.length - 1;
+    dnsNext.textContent = dnsStep >= DNS_STEPS.length - 1 ? 'Done' : 'Next →';
+  }
+  dnsNext.addEventListener('click', function () { if (dnsStep < DNS_STEPS.length - 1) { dnsStep++; renderDns(); } });
+  dnsBack.addEventListener('click', function () { if (dnsStep >= 0) { dnsStep--; renderDns(); } });
+  Sim.$('#dnsReset').addEventListener('click', function () { dnsStep = -1; renderDns(); });
+  renderDns();
+
+  Sim.quiz(Sim.$('#quiz'), [
+    { q: 'What is the role of a router in a network?', opts: ['To connect networks together and direct data packets to their destination', 'To connect wireless devices to the LAN', 'To store web pages for clients', 'To translate domain names into IP addresses'], a: 0, why: 'A router connects different networks (e.g. a LAN to the Internet) and directs packets to their destination.' },
+    { q: 'Which topology has no single point of failure?', opts: ['Mesh', 'Star', 'Both star and mesh', 'Neither'], a: 0, why: 'In a mesh, devices have multiple routes, so if one link fails data can take another route.' },
+    { q: 'What does DNS do?', opts: ['Translates a domain name / URL into an IP address', 'Encrypts data sent over the Internet', 'Connects a LAN to the Internet', 'Stores files in the Cloud'], a: 0, why: 'DNS (Domain Name System) uses Domain Name Servers to translate domain names into IP addresses.' },
+    { q: 'Which device connects devices in a LAN and forwards data only to the intended device?', opts: ['Switch', 'Router', 'Wireless access point', 'Web server'], a: 0, why: 'A switch connects devices in a LAN and forwards data only to the intended device.' }
+  ]);
+})();</script>
+</body>
+</html>
