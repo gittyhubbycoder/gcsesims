@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Crect x='16' y='16' width='32' height='32' rx='5' fill='none' stroke='white' stroke-width='4'/%3E%3Crect x='25' y='25' width='14' height='14' rx='2' fill='white'/%3E%3Cpath d='M24 8v8M32 8v8M40 8v8M24 48v8M32 48v8M40 48v8M8 24h8M8 32h8M8 40h8M48 24h8M48 32h8M48 40h8' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
-<title>GCSE Sims — OCR J277 Computer Science</title>
+<title>GCSE Sims — Interactive GCSE revision simulations</title>
 <script>
 (function () {
   var theme = null;
@@ -37,17 +37,14 @@
   --accent-contrast: #ffffff;
   --shadow: 0 8px 24px rgba(23, 32, 51, 0.08);
   --shadow-hover: 0 14px 34px rgba(23, 32, 51, 0.14);
-  --bus-address: #b45309;
-  --bus-address-bg: #fff7e6;
-  --bus-data: #1d4ed8;
-  --bus-data-bg: #eaf2ff;
-  --bus-control: #b91c1c;
-  --bus-control-bg: #fdeeee;
-  --comp-reg: #eef4ff;
-  --comp-cu: #f3edff;
-  --comp-alu: #e9fbf4;
-  --comp-cache: #fff6e5;
   --focus: #4f46e5;
+  --cs: #4f46e5; --cs-bg: #eef0ff;
+  --bio: #15803d; --bio-bg: #e8f8ee;
+  --chem: #b45309; --chem-bg: #fff4e5;
+  --phys: #1d4ed8; --phys-bg: #eaf2ff;
+  --maths: #7c3aed; --maths-bg: #f3edff;
+  --dt: #be123c; --dt-bg: #fdeef2;
+  --geo: #0f766e; --geo-bg: #e6f7f5;
 }
 [data-theme="dark"] {
   --bg-grad: radial-gradient(1100px 560px at 8% -12%, #1a2547 0%, transparent 60%), radial-gradient(900px 500px at 100% 0%, #241a47 0%, transparent 55%), #0c111d;
@@ -63,17 +60,14 @@
   --accent-contrast: #0c111d;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   --shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.5);
-  --bus-address: #fbbf24;
-  --bus-address-bg: #2a2110;
-  --bus-data: #60a5fa;
-  --bus-data-bg: #12213d;
-  --bus-control: #f87171;
-  --bus-control-bg: #2e1518;
-  --comp-reg: #1a2744;
-  --comp-cu: #251f45;
-  --comp-alu: #12302b;
-  --comp-cache: #33270f;
   --focus: #a5b4fc;
+  --cs: #a5b4fc; --cs-bg: #1e2748;
+  --bio: #86efac; --bio-bg: #12301f;
+  --chem: #fbbf24; --chem-bg: #2a2110;
+  --phys: #93c5fd; --phys-bg: #12213d;
+  --maths: #c4b5fd; --maths-bg: #251f45;
+  --dt: #fda4af; --dt-bg: #3a1622;
+  --geo: #5eead4; --geo-bg: #0f2e2b;
 }
 * { box-sizing: border-box; }
 html, body { min-height: 100%; margin: 0; }
@@ -88,8 +82,9 @@ body {
   display: flex;
   flex-direction: column;
 }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
-button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .wrap { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 16px; }
 .topbar {
   display: flex;
@@ -142,7 +137,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline
 .icon-btn svg { width: 18px; height: 18px; display: block; }
 [data-theme="light"] .icon-sun { display: none; }
 [data-theme="dark"] .icon-moon { display: none; }
-.hero { padding: 12px 0 14px; }
+.hero { padding: 12px 0 16px; }
 .hero h1 {
   margin: 0 0 8px;
   font-size: clamp(24px, 4.2vw, 36px);
@@ -151,110 +146,66 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline
   font-weight: 850;
 }
 .hero h1 span { color: var(--accent); }
-.hero p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); max-width: 620px; }
-.grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.hero p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); max-width: 640px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 14px;
+  align-items: stretch;
+  padding-bottom: 4px;
+}
 .card {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 20px;
   box-shadow: var(--shadow);
-  overflow: hidden;
 }
-.sim-card {
+.subject-card {
   display: flex;
   flex-direction: column;
+  gap: 10px;
+  padding: 16px;
   text-decoration: none;
   color: inherit;
+  min-height: 100%;
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
-.sim-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--accent); }
-.sim-preview {
-  background: var(--card-2);
-  border-bottom: 1px solid var(--border);
-  padding: 10px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-.mini-cpu {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 5px;
-}
-.mini-box {
-  border-radius: 7px;
-  border: 1px solid var(--border);
-  background: var(--comp-reg);
-  font-size: 9px;
-  font-weight: 800;
-  text-align: center;
-  padding: 4px 2px;
-  color: var(--text);
-}
-.mini-box.cu { background: var(--comp-cu); }
-.mini-box.alu { background: var(--comp-alu); }
-.mini-box.cache { background: var(--comp-cache); }
-.mini-buses {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
-  height: 30px;
-}
-.mini-bus {
-  display: flex;
+.subject-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--subj); }
+.subject-card.cs { --subj: var(--cs); --subj-bg: var(--cs-bg); }
+.subject-card.bio { --subj: var(--bio); --subj-bg: var(--bio-bg); }
+.subject-card.chem { --subj: var(--chem); --subj-bg: var(--chem-bg); }
+.subject-card.phys { --subj: var(--phys); --subj-bg: var(--phys-bg); }
+.subject-card.maths { --subj: var(--maths); --subj-bg: var(--maths-bg); }
+.subject-card.dt { --subj: var(--dt); --subj-bg: var(--dt-bg); }
+.subject-card.geo { --subj: var(--geo); --subj-bg: var(--geo-bg); }
+.subject-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.subject-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--subj-bg);
+  color: var(--subj);
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 8px;
-  font-weight: 800;
-  border-radius: 6px;
-  border: 1px solid transparent;
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
 }
-.mini-bus.address { background: var(--bus-address-bg); color: var(--bus-address); }
-.mini-bus.data { background: var(--bus-data-bg); color: var(--bus-data); }
-.mini-bus.control { background: var(--bus-control-bg); color: var(--bus-control); }
-.mini-ram {
-  display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  gap: 4px;
-}
-.mini-cell {
-  border-radius: 5px;
-  border: 1px solid var(--border);
-  background: var(--card);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 8px;
-  font-weight: 700;
-  text-align: center;
-  padding: 3px 1px;
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-}
-.mini-cell.on { background: var(--comp-reg); color: var(--text); border-color: var(--border-strong); }
-.sim-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-.sim-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.spec-pill {
+.board-pill, .spec-pill {
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.03em;
-  color: var(--accent);
-  background: var(--accent-soft);
-  border: 1px solid var(--border);
   padding: 4px 8px;
   border-radius: 999px;
-}
-.sim-title { margin: 0; font-size: 22px; font-weight: 850; letter-spacing: -0.02em; line-height: 1.15; }
-.sim-desc { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.tag {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--text);
-  background: var(--card-2);
   border: 1px solid var(--border);
-  padding: 3px 8px;
-  border-radius: 8px;
+  white-space: nowrap;
 }
+.board-pill { color: var(--text); background: var(--card-2); }
+.spec-pill { color: var(--subj); background: var(--subj-bg); }
+.subject-title { margin: 0; font-size: 19px; font-weight: 850; letter-spacing: -0.02em; line-height: 1.18; }
+.subject-desc { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
 .open-btn {
   margin-top: auto;
   min-height: 46px;
@@ -271,27 +222,10 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline
   text-decoration: none;
   transition: filter 0.15s ease;
 }
-.open-btn:hover { filter: brightness(1.06); }
-.soon-card {
-  border-style: dashed;
-  border-color: var(--border-strong);
-  box-shadow: none;
-  background: transparent;
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 8px;
-  min-height: 180px;
-}
-.soon-card h2 { margin: 0; font-size: 15px; font-weight: 800; }
-.soon-card p { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
-.soon-dots { display: flex; gap: 5px; }
-.soon-dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--border-strong); }
-.soon-dots span:first-child { background: var(--accent); }
+.subject-card:hover .open-btn { filter: brightness(1.06); }
 .footer {
   margin-top: auto;
-  padding: 10px 0 10px;
+  padding: 14px 0 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -301,24 +235,13 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline
   color: var(--muted);
   font-weight: 600;
 }
-.footer-links { display: flex; gap: 12px; flex-wrap: wrap; }
-.footer a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--border-strong); display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
-.footer a:hover { color: var(--accent); }
-@media (max-width: 760px) {
-  .grid { grid-template-columns: 1fr; }
-  .hero { padding: 12px 0 14px; }
-  .hero p { font-size: 14px; }
-  .soon-card { min-height: 0; }
-}
 @media (max-width: 420px) {
   .spec-badge { display: none; }
-  .sim-title { font-size: 20px; }
-  .sim-body { padding: 14px 14px 16px; }
-  .sim-preview { padding: 12px; }
-  .mini-cell { font-size: 7px; padding: 4px 0; }
+  .grid { grid-template-columns: 1fr; }
+  .subject-title { font-size: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sim-card, .open-btn { transition: none; }
+  .subject-card, .open-btn { transition: none; }
 }
 </style>
 </head>
@@ -328,7 +251,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline
     <div class="brand">
       <span class="logo" aria-hidden="true">GS</span>
       <span class="brand-name">GCSE Sims</span>
-      <span class="spec-badge">OCR J277</span>
+      <span class="spec-badge">7 subjects</span>
     </div>
     <button id="themeToggle" class="icon-btn" type="button" aria-label="Switch to dark theme" title="Toggle light/dark theme">
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
@@ -337,77 +260,92 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline
   </header>
 
   <section class="hero">
-    <h1>Interactive <span>GCSE Computer Science</span> simulations</h1>
-    <p>Touch-friendly revision tools for OCR J277. Step through how computers really work — built to run offline and embed cleanly in Notion.</p>
+    <h1>Interactive <span>GCSE</span> simulations</h1>
+    <p>Touch-friendly revision tools across seven GCSE subjects. Each simulation is a single self-contained page — step through the model, test yourself, and embed it in Notion.</p>
   </section>
 
   <main class="grid">
-    <a class="card sim-card" href="1-1-1-cpu-architecture/index.html" aria-label="Open 1.1.1 Architecture of the CPU simulation">
-      <div class="sim-preview" aria-hidden="true">
-        <div class="mini-cpu">
-          <span class="mini-box">PC</span>
-          <span class="mini-box alu">ALU</span>
-          <span class="mini-box">ACC</span>
-          <span class="mini-box cache">Cache</span>
-          <span class="mini-box cu">CU</span>
-          <span class="mini-box">MAR</span>
-          <span class="mini-box">MDR</span>
-          <span class="mini-box">CIR</span>
-        </div>
-        <div class="mini-buses">
-          <span class="mini-bus address">Address</span>
-          <span class="mini-bus data">Data</span>
-          <span class="mini-bus control">Control</span>
-        </div>
-        <div class="mini-ram">
-          <span class="mini-cell on">LOAD 8</span>
-          <span class="mini-cell on">ADD 9</span>
-          <span class="mini-cell on">STORE 10</span>
-          <span class="mini-cell on">HALT</span>
-          <span class="mini-cell">0</span>
-          <span class="mini-cell">0</span>
-          <span class="mini-cell">0</span>
-          <span class="mini-cell">0</span>
-          <span class="mini-cell on">5</span>
-          <span class="mini-cell on">3</span>
-          <span class="mini-cell on">0</span>
-          <span class="mini-cell">0</span>
-          <span class="mini-cell">0</span>
-          <span class="mini-cell">0</span>
-          <span class="mini-cell">0</span>
-          <span class="mini-cell">0</span>
-        </div>
+    <a class="card subject-card cs" href="ocr-cs/" aria-label="Open OCR GCSE Computer Science J277 simulations">
+      <div class="subject-head">
+        <span class="subject-mark" aria-hidden="true">CS</span>
+        <span class="board-pill">OCR</span>
+        <span class="spec-pill">J277</span>
       </div>
-      <div class="sim-body">
-        <div class="sim-meta">
-          <span class="spec-pill">1.1.1</span>
-          <span class="spec-pill">Architecture of the CPU</span>
-        </div>
-        <h2 class="sim-title">Architecture of the CPU</h2>
-        <p class="sim-desc">Explore Von Neumann architecture and step through the fetch-decode-execute cycle. Watch data packets travel along the address, data and control buses, run a real LOAD / ADD / STORE / HALT program, and test yourself in Quiz Mode.</p>
-        <div class="tags">
-          <span class="tag">Von Neumann architecture</span>
-          <span class="tag">Fetch-Decode-Execute</span>
-          <span class="tag">Registers &amp; buses</span>
-          <span class="tag">Quiz mode</span>
-          <span class="tag">Light / dark</span>
-        </div>
-        <span class="open-btn">Open simulation <span aria-hidden="true">→</span></span>
-      </div>
+      <h2 class="subject-title">GCSE Computer Science</h2>
+      <p class="subject-desc">CPU architecture, memory, networks, security and algorithms — step through how computers really work.</p>
+      <span class="open-btn">Open subject <span aria-hidden="true">→</span></span>
     </a>
 
-    <aside class="card soon-card" aria-label="More simulations coming soon">
-      <div class="soon-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-      <h2>More spec points coming soon</h2>
-      <p>New OCR J277 simulations will be added to this directory as they are built. Each one is a single self-contained page that works offline and embeds in Notion.</p>
-    </aside>
+    <a class="card subject-card bio" href="aqa-biology/" aria-label="Open AQA GCSE Biology 8461 simulations">
+      <div class="subject-head">
+        <span class="subject-mark" aria-hidden="true">BIO</span>
+        <span class="board-pill">AQA</span>
+        <span class="spec-pill">8461</span>
+      </div>
+      <h2 class="subject-title">GCSE Biology</h2>
+      <p class="subject-desc">Cells, organisation, infection, bioenergetics, homeostasis and ecology — one clear idea at a time.</p>
+      <span class="open-btn">Open subject <span aria-hidden="true">→</span></span>
+    </a>
+
+    <a class="card subject-card chem" href="aqa-chemistry/" aria-label="Open AQA GCSE Chemistry 8462 simulations">
+      <div class="subject-head">
+        <span class="subject-mark" aria-hidden="true">CHEM</span>
+        <span class="board-pill">AQA</span>
+        <span class="spec-pill">8462</span>
+      </div>
+      <h2 class="subject-title">GCSE Chemistry</h2>
+      <p class="subject-desc">Atomic structure, bonding, quantitative chemistry, energy changes and chemical analysis.</p>
+      <span class="open-btn">Open subject <span aria-hidden="true">→</span></span>
+    </a>
+
+    <a class="card subject-card phys" href="edexcel-physics/" aria-label="Open Edexcel GCSE Physics 1PH0 simulations">
+      <div class="subject-head">
+        <span class="subject-mark" aria-hidden="true">PHY</span>
+        <span class="board-pill">Edexcel</span>
+        <span class="spec-pill">1PH0</span>
+      </div>
+      <h2 class="subject-title">GCSE Physics</h2>
+      <p class="subject-desc">Forces, energy, waves, electricity and magnetism — manipulate the models behind each idea.</p>
+      <span class="open-btn">Open subject <span aria-hidden="true">→</span></span>
+    </a>
+
+    <a class="card subject-card maths" href="edexcel-maths/" aria-label="Open Edexcel GCSE Maths 1MA1 simulations">
+      <div class="subject-head">
+        <span class="subject-mark" aria-hidden="true">MATH</span>
+        <span class="board-pill">Edexcel</span>
+        <span class="spec-pill">1MA1</span>
+      </div>
+      <h2 class="subject-title">GCSE Maths</h2>
+      <p class="subject-desc">Number, algebra, ratio, geometry and probability — visual tools for the ideas that trip people up.</p>
+      <span class="open-btn">Open subject <span aria-hidden="true">→</span></span>
+    </a>
+
+    <a class="card subject-card dt" href="aqa-dt/" aria-label="Open AQA GCSE Design and Technology 8552 simulations">
+      <div class="subject-head">
+        <span class="subject-mark" aria-hidden="true">D&amp;T</span>
+        <span class="board-pill">AQA</span>
+        <span class="spec-pill">8552</span>
+      </div>
+      <h2 class="subject-title">GCSE Design &amp; Technology</h2>
+      <p class="subject-desc">Materials, manufacturing, design theory and evaluating products.</p>
+      <span class="open-btn">Open subject <span aria-hidden="true">→</span></span>
+    </a>
+
+    <a class="card subject-card geo" href="aqa-geography/" aria-label="Open AQA GCSE Geography 8035 simulations">
+      <div class="subject-head">
+        <span class="subject-mark" aria-hidden="true">GEO</span>
+        <span class="board-pill">AQA</span>
+        <span class="spec-pill">8035</span>
+      </div>
+      <h2 class="subject-title">GCSE Geography</h2>
+      <p class="subject-desc">Physical and human geography, fieldwork and UK geographical issues.</p>
+      <span class="open-btn">Open subject <span aria-hidden="true">→</span></span>
+    </a>
   </main>
 
   <footer class="footer">
-    <span>OCR J277 · GCSE Computer Science (J277/01)</span>
-    <span class="footer-links">
-      <a href="1-1-1-cpu-architecture/index.html">1.1.1 Architecture of the CPU</a>
-    </span>
+    <span>GCSE Sims · 7 subjects</span>
+    <span>Self-contained pages · Works offline · Notion-embed friendly</span>
   </footer>
 </div>
 <script>
