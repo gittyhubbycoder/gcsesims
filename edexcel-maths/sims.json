@@ -1,0 +1,487 @@
+[
+  {
+    "spec": "N1",
+    "title": "Ordering numbers and inequalities",
+    "path": "n1-ordering-numbers/"
+  },
+  {
+    "spec": "N2",
+    "title": "Four operations and place value",
+    "path": "n2-four-operations/"
+  },
+  {
+    "spec": "N3",
+    "title": "Priority of operations and inverses",
+    "path": "n3-order-of-operations/"
+  },
+  {
+    "spec": "N4",
+    "title": "Primes, factors and prime factorisation",
+    "path": "n4-primes-factors-multiples/"
+  },
+  {
+    "spec": "N5",
+    "title": "Systematic listing strategies",
+    "path": "n5-systematic-listing/"
+  },
+  {
+    "spec": "N6",
+    "title": "Powers and roots",
+    "path": "n6-powers-roots/"
+  },
+  {
+    "spec": "N7",
+    "title": "Calculating with roots and indices",
+    "path": "n7-integer-indices/"
+  },
+  {
+    "spec": "N8",
+    "title": "Exact fraction and π calculations",
+    "path": "n8-exact-fractions-pi/"
+  },
+  {
+    "spec": "N9",
+    "title": "Standard form",
+    "path": "n9-standard-form/"
+  },
+  {
+    "spec": "N10",
+    "title": "Decimals and fractions interchangeably",
+    "path": "n10-decimals-fractions/"
+  },
+  {
+    "spec": "N11",
+    "title": "Fractions in ratio problems",
+    "path": "n11-fractions-in-ratio/"
+  },
+  {
+    "spec": "N12",
+    "title": "Fractions and percentages as operators",
+    "path": "n12-fractions-percentages-operators/"
+  },
+  {
+    "spec": "N13",
+    "title": "Standard units of measure",
+    "path": "n13-standard-units/"
+  },
+  {
+    "spec": "N14",
+    "title": "Estimation",
+    "path": "n14-estimation/"
+  },
+  {
+    "spec": "N15",
+    "title": "Rounding and error intervals",
+    "path": "n15-rounding-error-intervals/"
+  },
+  {
+    "spec": "N16",
+    "title": "Limits of accuracy (bounds)",
+    "path": "n16-limits-of-accuracy/"
+  },
+  {
+    "spec": "A1",
+    "title": "Algebraic notation",
+    "path": "a1-algebraic-notation/"
+  },
+  {
+    "spec": "A2",
+    "title": "Substitution into formulae",
+    "path": "a2-substitution/"
+  },
+  {
+    "spec": "A3",
+    "title": "Expressions, equations, identities, inequalities, formulae",
+    "path": "a3-vocabulary/"
+  },
+  {
+    "spec": "A4",
+    "title": "Expanding and factorising",
+    "path": "a4-expand-factorise/"
+  },
+  {
+    "spec": "A5",
+    "title": "Rearranging formulae",
+    "path": "a5-rearranging-formulae/"
+  },
+  {
+    "spec": "A6",
+    "title": "Equations and identities",
+    "path": "a6-equations-identities/"
+  },
+  {
+    "spec": "A7",
+    "title": "Function machines, inverses and composites",
+    "path": "a7-functions/"
+  },
+  {
+    "spec": "A8",
+    "title": "Coordinates in four quadrants",
+    "path": "a8-coordinates/"
+  },
+  {
+    "spec": "A9",
+    "title": "Straight-line graphs y = mx + c",
+    "path": "a9-straight-line-graphs/"
+  },
+  {
+    "spec": "A10",
+    "title": "Gradients and intercepts",
+    "path": "a10-gradient-intercept/"
+  },
+  {
+    "spec": "A11",
+    "title": "Quadratic graphs",
+    "path": "a11-quadratic-graphs/"
+  },
+  {
+    "spec": "A12",
+    "title": "Solving quadratic equations",
+    "path": "a12-solving-quadratics/"
+  },
+  {
+    "spec": "A13",
+    "title": "Translations and reflections of functions",
+    "path": "a13-graph-transformations/"
+  },
+  {
+    "spec": "A14",
+    "title": "Distance–time graphs and kinematics",
+    "path": "a14-kinematic-graphs/"
+  },
+  {
+    "spec": "A15",
+    "title": "Gradients and areas under graphs",
+    "path": "a15-area-under-graphs/"
+  },
+  {
+    "spec": "A16",
+    "title": "Equation of a circle and its tangent",
+    "path": "a16-circle-equation/"
+  },
+  {
+    "spec": "A17",
+    "title": "Solving linear equations",
+    "path": "a17-linear-equations/"
+  },
+  {
+    "spec": "A18",
+    "title": "Quadratics needing rearrangement",
+    "path": "a18-quadratic-rearrangement/"
+  },
+  {
+    "spec": "A19",
+    "title": "Simultaneous equations",
+    "path": "a19-simultaneous-equations/"
+  },
+  {
+    "spec": "A20",
+    "title": "Iteration",
+    "path": "a20-iteration/"
+  },
+  {
+    "spec": "A21",
+    "title": "Forming and solving equations",
+    "path": "a21-forming-equations/"
+  },
+  {
+    "spec": "A22",
+    "title": "Inequalities and solution sets",
+    "path": "a22-inequalities/"
+  },
+  {
+    "spec": "A23",
+    "title": "Generating sequences",
+    "path": "a23-generating-sequences/"
+  },
+  {
+    "spec": "A24",
+    "title": "Sequence families",
+    "path": "a24-sequence-families/"
+  },
+  {
+    "spec": "A25",
+    "title": "Finding the nth term",
+    "path": "a25-nth-term/"
+  },
+  {
+    "spec": "R1",
+    "title": "Converting units",
+    "path": "r1-converting-units/"
+  },
+  {
+    "spec": "R2",
+    "title": "Scale factors, diagrams and maps",
+    "path": "r2-scale-factors-maps/"
+  },
+  {
+    "spec": "R3",
+    "title": "One quantity as a fraction of another",
+    "path": "r3-fraction-of-another/"
+  },
+  {
+    "spec": "R4",
+    "title": "Simplifying ratios",
+    "path": "r4-simplifying-ratios/"
+  },
+  {
+    "spec": "R5",
+    "title": "Dividing in a ratio",
+    "path": "r5-dividing-in-a-ratio/"
+  },
+  {
+    "spec": "R6",
+    "title": "Multiplicative relationships",
+    "path": "r6-multiplicative-relationships/"
+  },
+  {
+    "spec": "R7",
+    "title": "Proportion as equality of ratios",
+    "path": "r7-proportion-equality/"
+  },
+  {
+    "spec": "R8",
+    "title": "Ratios as linear functions",
+    "path": "r8-ratios-linear-functions/"
+  },
+  {
+    "spec": "R9",
+    "title": "Percentage change and multipliers",
+    "path": "r9-percentages/"
+  },
+  {
+    "spec": "R10",
+    "title": "Direct and inverse proportion",
+    "path": "r10-direct-inverse-proportion/"
+  },
+  {
+    "spec": "R11",
+    "title": "Compound units",
+    "path": "r11-compound-units/"
+  },
+  {
+    "spec": "R12",
+    "title": "Length, area and volume scale factors",
+    "path": "r12-area-volume-scale-factors/"
+  },
+  {
+    "spec": "R13",
+    "title": "Inverse proportion equations",
+    "path": "r13-inverse-proportion-equations/"
+  },
+  {
+    "spec": "R14",
+    "title": "Gradient as a rate of change",
+    "path": "r14-gradient-rate-of-change/"
+  },
+  {
+    "spec": "R15",
+    "title": "Instantaneous rate of change",
+    "path": "r15-instantaneous-rate/"
+  },
+  {
+    "spec": "R16",
+    "title": "Growth and decay problems",
+    "path": "r16-growth-and-decay/"
+  },
+  {
+    "spec": "G1",
+    "title": "Terms, notations and symmetry",
+    "path": "g1-terms-and-symmetry/"
+  },
+  {
+    "spec": "G2",
+    "title": "Ruler and compass constructions",
+    "path": "g2-constructions/"
+  },
+  {
+    "spec": "G3",
+    "title": "Angle facts and parallel lines",
+    "path": "g3-angle-facts/"
+  },
+  {
+    "spec": "G4",
+    "title": "Properties of quadrilaterals",
+    "path": "g4-quadrilateral-properties/"
+  },
+  {
+    "spec": "G5",
+    "title": "Congruence criteria",
+    "path": "g5-congruence-criteria/"
+  },
+  {
+    "spec": "G6",
+    "title": "Deriving results and proofs",
+    "path": "g6-derive-and-prove/"
+  },
+  {
+    "spec": "G7",
+    "title": "Congruent and similar shapes via transformations",
+    "path": "g7-transformations/"
+  },
+  {
+    "spec": "G8",
+    "title": "Combinations and invariance",
+    "path": "g8-invariance/"
+  },
+  {
+    "spec": "G9",
+    "title": "Circle definitions and properties",
+    "path": "g9-circle-parts/"
+  },
+  {
+    "spec": "G10",
+    "title": "Circle theorems",
+    "path": "g10-circle-theorems/"
+  },
+  {
+    "spec": "G11",
+    "title": "Geometric problems on coordinate axes",
+    "path": "g11-coordinate-geometry/"
+  },
+  {
+    "spec": "G12",
+    "title": "Properties of 3D shapes",
+    "path": "g12-3d-properties/"
+  },
+  {
+    "spec": "G13",
+    "title": "Plans and elevations",
+    "path": "g13-plans-elevations/"
+  },
+  {
+    "spec": "G14",
+    "title": "Standard units of measure",
+    "path": "g14-standard-units/"
+  },
+  {
+    "spec": "G15",
+    "title": "Bearings and scale drawings",
+    "path": "g15-bearings-scale-drawings/"
+  },
+  {
+    "spec": "G16",
+    "title": "Area and volume formulae",
+    "path": "g16-area-volume-formulae/"
+  },
+  {
+    "spec": "G17",
+    "title": "Circles and composite shapes",
+    "path": "g17-circles-composite/"
+  },
+  {
+    "spec": "G18",
+    "title": "Arcs and sectors",
+    "path": "g18-arcs-sectors/"
+  },
+  {
+    "spec": "G19",
+    "title": "Similarity: lengths, areas, volumes",
+    "path": "g19-similarity-lengths-areas-volumes/"
+  },
+  {
+    "spec": "G20",
+    "title": "Pythagoras and trigonometry",
+    "path": "g20-pythagoras-trigonometry/"
+  },
+  {
+    "spec": "G21",
+    "title": "Exact trigonometric values",
+    "path": "g21-exact-trig-values/"
+  },
+  {
+    "spec": "G22",
+    "title": "Sine and cosine rules",
+    "path": "g22-sine-cosine-rules/"
+  },
+  {
+    "spec": "G23",
+    "title": "Area of any triangle: ½ab sin C",
+    "path": "g23-area-sine-formula/"
+  },
+  {
+    "spec": "G24",
+    "title": "Translations as vectors",
+    "path": "g24-translation-vectors/"
+  },
+  {
+    "spec": "G25",
+    "title": "Vector arithmetic and proofs",
+    "path": "g25-vector-arithmetic/"
+  },
+  {
+    "spec": "P1",
+    "title": "Frequency trees and tables",
+    "path": "p1-frequency-trees/"
+  },
+  {
+    "spec": "P2",
+    "title": "Expected outcomes",
+    "path": "p2-expected-outcomes/"
+  },
+  {
+    "spec": "P3",
+    "title": "Relative frequency",
+    "path": "p3-relative-frequency/"
+  },
+  {
+    "spec": "P4",
+    "title": "Probabilities sum to one",
+    "path": "p4-probabilities-sum/"
+  },
+  {
+    "spec": "P5",
+    "title": "Samples tend to theory",
+    "path": "p5-samples-tend-theory/"
+  },
+  {
+    "spec": "P6",
+    "title": "Sample space grids and Venn diagrams",
+    "path": "p6-sample-space-grids/"
+  },
+  {
+    "spec": "P7",
+    "title": "Possibility spaces",
+    "path": "p7-possibility-spaces/"
+  },
+  {
+    "spec": "P8",
+    "title": "Tree diagrams and combined events",
+    "path": "p8-tree-diagrams/"
+  },
+  {
+    "spec": "P9",
+    "title": "Conditional probability",
+    "path": "p9-conditional-probability/"
+  },
+  {
+    "spec": "S1",
+    "title": "Sampling and inference",
+    "path": "s1-sampling/"
+  },
+  {
+    "spec": "S2",
+    "title": "Charts and diagrams",
+    "path": "s2-charts-diagrams/"
+  },
+  {
+    "spec": "S3",
+    "title": "Histograms and cumulative frequency",
+    "path": "s3-grouped-data/"
+  },
+  {
+    "spec": "S4",
+    "title": "Box plots and spread",
+    "path": "s4-box-plots/"
+  },
+  {
+    "spec": "S5",
+    "title": "Comparing distributions",
+    "path": "s5-comparing-distributions/"
+  },
+  {
+    "spec": "S6",
+    "title": "Scatter graphs and correlation",
+    "path": "s6-scatter-graphs/"
+  }
+]

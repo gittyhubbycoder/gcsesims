@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Cpath d='M18 46 32 16l14 30z' fill='none' stroke='white' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M23 37h18' stroke='white' stroke-width='5'/%3E%3C/svg%3E">
+<title>Edexcel GCSE Maths (1MA1) sims</title>
+<script>(function(){var t=null;try{var p=new URLSearchParams(location.search).get('theme');if(p==='dark'||p==='light')t=p;}catch(e){}if(!t){try{t=localStorage.getItem('gcsesims-theme');}catch(e){}}if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.dataset.theme=t;})();</script>
+<style>
+:root {
+  --bg-grad: radial-gradient(1100px 560px at 8% -12%, #dbe7ff 0%, transparent 60%), radial-gradient(900px 500px at 100% 0%, #e9e1ff 0%, transparent 55%), #eef2f9;
+  --card: #ffffff;
+  --card-2: #f5f8fd;
+  --border: #d8e0ee;
+  --border-strong: #b9c5dc;
+  --text: #172033;
+  --muted: #5b6880;
+  --accent: #4f46e5;
+  --accent-2: #6366f1;
+  --accent-soft: #eef0ff;
+  --accent-contrast: #ffffff;
+  --shadow: 0 8px 24px rgba(23, 32, 51, 0.08);
+  --ok: #15803d;
+  --ok-bg: #e8f8ee;
+  --ok-border: #a7e3bf;
+  --bad: #b91c1c;
+  --bad-bg: #fdecec;
+  --bad-border: #f3bcbc;
+  --focus: #4f46e5;
+  --mark: #fff7e6;
+  --mark-border: #f3d39b;
+  --chip: #f0f4fb;
+  --chip-border: #d8e0ee;
+  --grid: #dbe3f0;
+  --axis: #7c8aa5;
+}
+[data-theme="dark"] {
+  --bg-grad: radial-gradient(1100px 560px at 8% -12%, #1a2547 0%, transparent 60%), radial-gradient(900px 500px at 100% 0%, #241a47 0%, transparent 55%), #0c111d;
+  --card: #141b2c;
+  --card-2: #1a2338;
+  --border: #26324d;
+  --border-strong: #3a4a6e;
+  --text: #e8eefb;
+  --muted: #9aa8c4;
+  --accent: #818cf8;
+  --accent-2: #a5b4fc;
+  --accent-soft: #1e2748;
+  --accent-contrast: #0c111d;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --ok: #4ade80;
+  --ok-bg: #102a1c;
+  --ok-border: #1f5a3a;
+  --bad: #f87171;
+  --bad-bg: #331417;
+  --bad-border: #6b2a30;
+  --focus: #a5b4fc;
+  --mark: #33270f;
+  --mark-border: #5a4517;
+  --chip: #1b2439;
+  --chip-border: #2c3a58;
+  --grid: #22304d;
+  --axis: #8fa2c5;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg-grad);
+  color: var(--text);
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: not-allowed; opacity: 0.42; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.app { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.topbar {
+  width: 100%; max-width: 860px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 12px 6px; min-height: 52px;
+}
+.brand { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
+.back {
+  min-width: 40px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border); background: var(--card); border-radius: 12px;
+  text-decoration: none; color: var(--text); font-weight: 800; font-size: 16px; flex-shrink: 0;
+}
+.spec-badge {
+  font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--accent); background: var(--accent-soft); border: 1px solid var(--border);
+  padding: 4px 8px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+}
+.brand h1 { font-size: 15px; margin: 0; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar-actions { flex-shrink: 0; }
+.icon-btn {
+  min-height: 44px; min-width: 44px; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--card); display: inline-flex; align-items: center; justify-content: center;
+  color: var(--text);
+}
+.stage { width: 100%; max-width: 860px; margin: 0 auto; padding: 0 12px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+  box-shadow: var(--shadow); padding: 12px; min-width: 0;
+}
+.explain p { margin: 0 0 6px; font-size: 14px; line-height: 1.5; }
+.explain p:last-child { margin-bottom: 0; }
+.spec-quote { font-size: 12px; color: var(--muted); line-height: 1.45; }
+.spec-quote strong { color: var(--accent); }
+.quiz h2, .sim h2 { font-size: 13px; margin: 0 0 8px; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; color: var(--muted); }
+/* controls */
+.ctl { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+.ctl label { font-size: 12px; color: var(--muted); font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+.btn {
+  min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--card-2); font-size: 13px; font-weight: 700; color: var(--text);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.btn.chip { min-height: 44px; }
+.btn.on { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.chiprow { display: flex; flex-wrap: wrap; gap: 6px; }
+input[type="range"] { accent-color: var(--accent); min-height: 44px; flex: 1; min-width: 120px; }
+select, input[type="number"], input[type="text"] {
+  font: inherit; min-height: 44px; padding: 0 10px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--card-2); color: var(--text); font-weight: 700;
+}
+.readout { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+.readout small { font-size: 12px; color: var(--muted); font-weight: 600; display: block; }
+.note { font-size: 13px; line-height: 1.5; color: var(--text); background: var(--accent-soft); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; margin-top: 10px; }
+.note:empty { display: none; }
+.stepnote { font-size: 13px; line-height: 1.5; color: var(--muted); margin-top: 8px; min-height: 1.4em; }
+svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+svg text { fill: var(--text); font-family: inherit; }
+.flowcol { display: flex; flex-direction: column; align-items: stretch; gap: 0; max-width: 420px; margin: 0 auto; }
+.flowbox { border: 1.5px solid var(--border-strong); background: var(--card-2); border-radius: 12px; padding: 8px 10px; text-align: center; font-weight: 700; font-size: 14px; }
+.flowbox.hot { border-color: var(--accent); background: var(--accent-soft); }
+.flowarrow { text-align: center; color: var(--muted); font-size: 15px; line-height: 1.1; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.tile { border: 1px solid var(--border); background: var(--card-2); border-radius: 12px; padding: 8px; text-align: center; font-weight: 700; font-size: 14px; }
+.tile.pick { border-color: var(--accent); background: var(--accent-soft); }
+.tbl { border-collapse: collapse; margin: 8px auto; font-size: 14px; font-weight: 700; }
+.tbl th, .tbl td { border: 1px solid var(--border); padding: 6px 10px; text-align: center; }
+.tbl th { background: var(--accent-soft); color: var(--accent); }
+.tbl td.hl { background: var(--accent-soft); }
+.pill { display: inline-block; padding: 3px 9px; border-radius: 999px; background: var(--chip); border: 1px solid var(--chip-border); font-size: 12px; font-weight: 700; margin: 2px; }
+/* quiz */
+.q { margin: 0 0 10px; }
+.q:last-child { margin-bottom: 0; }
+.q p { margin: 0 0 6px; font-size: 14px; font-weight: 700; }
+.qopts { display: flex; flex-wrap: wrap; gap: 6px; }
+.qopt {
+  min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--card-2); font-size: 13px; font-weight: 700;
+}
+.qopt.good { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+.qopt.badpick { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad); }
+.qfb { font-size: 13px; margin-top: 6px; line-height: 1.45; }
+.qfb.good { color: var(--ok); font-weight: 700; }
+.qfb.bad { color: var(--bad); }
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; font-weight: 800; line-height: 1.15; }
+.frac > span:first-child { border-bottom: 1.5px solid var(--text); padding: 0 4px; }
+mark { background: var(--mark); border-radius: 4px; padding: 0 3px; }
+.footnav { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 0 8px; flex-wrap: wrap; }
+.navlink {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+  border: 1px solid var(--border); background: var(--card); border-radius: 12px;
+  color: var(--text); text-decoration: none; font-size: 13px; font-weight: 700;
+}
+/* subject index */
+.strand { margin: 0; }
+.strand h2 { font-size: 17px; margin: 14px 0 4px; display: flex; align-items: baseline; gap: 8px; }
+.strand h2 .count { font-size: 11px; color: var(--muted); font-weight: 700; }
+.strand h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 12px 0 6px; }
+.simlist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px; }
+.simlist a {
+  display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 10px;
+  border: 1px solid var(--border); background: var(--card-2); border-radius: 12px;
+  color: var(--text); text-decoration: none; font-size: 13px; font-weight: 600; line-height: 1.3;
+}
+.simlist a:hover { border-color: var(--accent); }
+.simlist .code { color: var(--accent); font-weight: 800; font-size: 12px; flex-shrink: 0; }
+@media (max-width: 480px) {
+  .brand h1 { font-size: 13px; }
+  .explain p, .q p { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><span class="spec-badge">Edexcel 1MA1</span><h1>GCSE Maths sims</h1></div>
+  <div class="topbar-actions"><button id="themeBtn" class="icon-btn" aria-label="Toggle light and dark theme"></button></div>
+</header>
+<main class="stage">
+  <section class="card explain"><p>Interactive sims for every numbered content point of the Pearson Edexcel Level 1/Level 2 GCSE (9&#8211;1) in Mathematics (1MA1). Pick a strand, then a spec point.</p></section>
+  <section class="strand"><h2>Number <span class="count">16 sims</span></h2><h3>Structure and calculation</h3><ul class="simlist"><li><a href="n1-ordering-numbers/index.html"><span class="code">N1</span> Ordering numbers and inequalities</a></li><li><a href="n2-four-operations/index.html"><span class="code">N2</span> Four operations and place value</a></li><li><a href="n3-order-of-operations/index.html"><span class="code">N3</span> Priority of operations and inverses</a></li><li><a href="n4-primes-factors-multiples/index.html"><span class="code">N4</span> Primes, factors and prime factorisation</a></li><li><a href="n5-systematic-listing/index.html"><span class="code">N5</span> Systematic listing strategies</a></li><li><a href="n6-powers-roots/index.html"><span class="code">N6</span> Powers and roots</a></li><li><a href="n7-integer-indices/index.html"><span class="code">N7</span> Calculating with roots and indices</a></li><li><a href="n8-exact-fractions-pi/index.html"><span class="code">N8</span> Exact fraction and π calculations</a></li><li><a href="n9-standard-form/index.html"><span class="code">N9</span> Standard form</a></li></ul><h3>Fractions, decimals and percentages</h3><ul class="simlist"><li><a href="n10-decimals-fractions/index.html"><span class="code">N10</span> Decimals and fractions interchangeably</a></li><li><a href="n11-fractions-in-ratio/index.html"><span class="code">N11</span> Fractions in ratio problems</a></li><li><a href="n12-fractions-percentages-operators/index.html"><span class="code">N12</span> Fractions and percentages as operators</a></li></ul><h3>Measures and accuracy</h3><ul class="simlist"><li><a href="n13-standard-units/index.html"><span class="code">N13</span> Standard units of measure</a></li><li><a href="n14-estimation/index.html"><span class="code">N14</span> Estimation</a></li><li><a href="n15-rounding-error-intervals/index.html"><span class="code">N15</span> Rounding and error intervals</a></li><li><a href="n16-limits-of-accuracy/index.html"><span class="code">N16</span> Limits of accuracy (bounds)</a></li></ul></section><section class="strand"><h2>Algebra <span class="count">25 sims</span></h2><h3>Notation, vocabulary and manipulation</h3><ul class="simlist"><li><a href="a1-algebraic-notation/index.html"><span class="code">A1</span> Algebraic notation</a></li><li><a href="a2-substitution/index.html"><span class="code">A2</span> Substitution into formulae</a></li><li><a href="a3-vocabulary/index.html"><span class="code">A3</span> Expressions, equations, identities, inequalities, formulae</a></li><li><a href="a4-expand-factorise/index.html"><span class="code">A4</span> Expanding and factorising</a></li><li><a href="a5-rearranging-formulae/index.html"><span class="code">A5</span> Rearranging formulae</a></li><li><a href="a6-equations-identities/index.html"><span class="code">A6</span> Equations and identities</a></li><li><a href="a7-functions/index.html"><span class="code">A7</span> Function machines, inverses and composites</a></li></ul><h3>Graphs</h3><ul class="simlist"><li><a href="a8-coordinates/index.html"><span class="code">A8</span> Coordinates in four quadrants</a></li><li><a href="a9-straight-line-graphs/index.html"><span class="code">A9</span> Straight-line graphs y = mx + c</a></li><li><a href="a10-gradient-intercept/index.html"><span class="code">A10</span> Gradients and intercepts</a></li><li><a href="a11-quadratic-graphs/index.html"><span class="code">A11</span> Quadratic graphs</a></li><li><a href="a12-solving-quadratics/index.html"><span class="code">A12</span> Solving quadratic equations</a></li><li><a href="a13-graph-transformations/index.html"><span class="code">A13</span> Translations and reflections of functions</a></li><li><a href="a14-kinematic-graphs/index.html"><span class="code">A14</span> Distance–time graphs and kinematics</a></li><li><a href="a15-area-under-graphs/index.html"><span class="code">A15</span> Gradients and areas under graphs</a></li><li><a href="a16-circle-equation/index.html"><span class="code">A16</span> Equation of a circle and its tangent</a></li></ul><h3>Solving equations and inequalities</h3><ul class="simlist"><li><a href="a17-linear-equations/index.html"><span class="code">A17</span> Solving linear equations</a></li><li><a href="a18-quadratic-rearrangement/index.html"><span class="code">A18</span> Quadratics needing rearrangement</a></li><li><a href="a19-simultaneous-equations/index.html"><span class="code">A19</span> Simultaneous equations</a></li><li><a href="a20-iteration/index.html"><span class="code">A20</span> Iteration</a></li><li><a href="a21-forming-equations/index.html"><span class="code">A21</span> Forming and solving equations</a></li><li><a href="a22-inequalities/index.html"><span class="code">A22</span> Inequalities and solution sets</a></li></ul><h3>Sequences</h3><ul class="simlist"><li><a href="a23-generating-sequences/index.html"><span class="code">A23</span> Generating sequences</a></li><li><a href="a24-sequence-families/index.html"><span class="code">A24</span> Sequence families</a></li><li><a href="a25-nth-term/index.html"><span class="code">A25</span> Finding the nth term</a></li></ul></section><section class="strand"><h2>Ratio, proportion and rates of change <span class="count">16 sims</span></h2><h3>Ratio, proportion and rates of change</h3><ul class="simlist"><li><a href="r1-converting-units/index.html"><span class="code">R1</span> Converting units</a></li><li><a href="r2-scale-factors-maps/index.html"><span class="code">R2</span> Scale factors, diagrams and maps</a></li><li><a href="r3-fraction-of-another/index.html"><span class="code">R3</span> One quantity as a fraction of another</a></li><li><a href="r4-simplifying-ratios/index.html"><span class="code">R4</span> Simplifying ratios</a></li><li><a href="r5-dividing-in-a-ratio/index.html"><span class="code">R5</span> Dividing in a ratio</a></li><li><a href="r6-multiplicative-relationships/index.html"><span class="code">R6</span> Multiplicative relationships</a></li><li><a href="r7-proportion-equality/index.html"><span class="code">R7</span> Proportion as equality of ratios</a></li><li><a href="r8-ratios-linear-functions/index.html"><span class="code">R8</span> Ratios as linear functions</a></li><li><a href="r9-percentages/index.html"><span class="code">R9</span> Percentage change and multipliers</a></li><li><a href="r10-direct-inverse-proportion/index.html"><span class="code">R10</span> Direct and inverse proportion</a></li><li><a href="r11-compound-units/index.html"><span class="code">R11</span> Compound units</a></li><li><a href="r12-area-volume-scale-factors/index.html"><span class="code">R12</span> Length, area and volume scale factors</a></li><li><a href="r13-inverse-proportion-equations/index.html"><span class="code">R13</span> Inverse proportion equations</a></li><li><a href="r14-gradient-rate-of-change/index.html"><span class="code">R14</span> Gradient as a rate of change</a></li><li><a href="r15-instantaneous-rate/index.html"><span class="code">R15</span> Instantaneous rate of change</a></li><li><a href="r16-growth-and-decay/index.html"><span class="code">R16</span> Growth and decay problems</a></li></ul></section><section class="strand"><h2>Geometry and measures <span class="count">25 sims</span></h2><h3>Properties and constructions</h3><ul class="simlist"><li><a href="g1-terms-and-symmetry/index.html"><span class="code">G1</span> Terms, notations and symmetry</a></li><li><a href="g2-constructions/index.html"><span class="code">G2</span> Ruler and compass constructions</a></li><li><a href="g3-angle-facts/index.html"><span class="code">G3</span> Angle facts and parallel lines</a></li><li><a href="g4-quadrilateral-properties/index.html"><span class="code">G4</span> Properties of quadrilaterals</a></li><li><a href="g5-congruence-criteria/index.html"><span class="code">G5</span> Congruence criteria</a></li><li><a href="g6-derive-and-prove/index.html"><span class="code">G6</span> Deriving results and proofs</a></li><li><a href="g7-transformations/index.html"><span class="code">G7</span> Congruent and similar shapes via transformations</a></li><li><a href="g8-invariance/index.html"><span class="code">G8</span> Combinations and invariance</a></li><li><a href="g9-circle-parts/index.html"><span class="code">G9</span> Circle definitions and properties</a></li><li><a href="g10-circle-theorems/index.html"><span class="code">G10</span> Circle theorems</a></li><li><a href="g11-coordinate-geometry/index.html"><span class="code">G11</span> Geometric problems on coordinate axes</a></li><li><a href="g12-3d-properties/index.html"><span class="code">G12</span> Properties of 3D shapes</a></li><li><a href="g13-plans-elevations/index.html"><span class="code">G13</span> Plans and elevations</a></li></ul><h3>Mensuration and calculation</h3><ul class="simlist"><li><a href="g14-standard-units/index.html"><span class="code">G14</span> Standard units of measure</a></li><li><a href="g15-bearings-scale-drawings/index.html"><span class="code">G15</span> Bearings and scale drawings</a></li><li><a href="g16-area-volume-formulae/index.html"><span class="code">G16</span> Area and volume formulae</a></li><li><a href="g17-circles-composite/index.html"><span class="code">G17</span> Circles and composite shapes</a></li><li><a href="g18-arcs-sectors/index.html"><span class="code">G18</span> Arcs and sectors</a></li><li><a href="g19-similarity-lengths-areas-volumes/index.html"><span class="code">G19</span> Similarity: lengths, areas, volumes</a></li><li><a href="g20-pythagoras-trigonometry/index.html"><span class="code">G20</span> Pythagoras and trigonometry</a></li><li><a href="g21-exact-trig-values/index.html"><span class="code">G21</span> Exact trigonometric values</a></li><li><a href="g22-sine-cosine-rules/index.html"><span class="code">G22</span> Sine and cosine rules</a></li><li><a href="g23-area-sine-formula/index.html"><span class="code">G23</span> Area of any triangle: ½ab sin C</a></li></ul><h3>Vectors</h3><ul class="simlist"><li><a href="g24-translation-vectors/index.html"><span class="code">G24</span> Translations as vectors</a></li><li><a href="g25-vector-arithmetic/index.html"><span class="code">G25</span> Vector arithmetic and proofs</a></li></ul></section><section class="strand"><h2>Probability <span class="count">9 sims</span></h2><h3>Probability</h3><ul class="simlist"><li><a href="p1-frequency-trees/index.html"><span class="code">P1</span> Frequency trees and tables</a></li><li><a href="p2-expected-outcomes/index.html"><span class="code">P2</span> Expected outcomes</a></li><li><a href="p3-relative-frequency/index.html"><span class="code">P3</span> Relative frequency</a></li><li><a href="p4-probabilities-sum/index.html"><span class="code">P4</span> Probabilities sum to one</a></li><li><a href="p5-samples-tend-theory/index.html"><span class="code">P5</span> Samples tend to theory</a></li><li><a href="p6-sample-space-grids/index.html"><span class="code">P6</span> Sample space grids and Venn diagrams</a></li><li><a href="p7-possibility-spaces/index.html"><span class="code">P7</span> Possibility spaces</a></li><li><a href="p8-tree-diagrams/index.html"><span class="code">P8</span> Tree diagrams and combined events</a></li><li><a href="p9-conditional-probability/index.html"><span class="code">P9</span> Conditional probability</a></li></ul></section><section class="strand"><h2>Statistics <span class="count">6 sims</span></h2><h3>Statistics</h3><ul class="simlist"><li><a href="s1-sampling/index.html"><span class="code">S1</span> Sampling and inference</a></li><li><a href="s2-charts-diagrams/index.html"><span class="code">S2</span> Charts and diagrams</a></li><li><a href="s3-grouped-data/index.html"><span class="code">S3</span> Histograms and cumulative frequency</a></li><li><a href="s4-box-plots/index.html"><span class="code">S4</span> Box plots and spread</a></li><li><a href="s5-comparing-distributions/index.html"><span class="code">S5</span> Comparing distributions</a></li><li><a href="s6-scatter-graphs/index.html"><span class="code">S6</span> Scatter graphs and correlation</a></li></ul></section>
+  <nav class="footnav"><a href="../index.html" class="navlink">&#8592; All subjects</a><span></span><span></span></nav>
+</main>
+</div>
+<script>
+var ICON_SUN = "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4.2\"/><path d=\"M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7\"/></svg>";
+var ICON_MOON = "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"currentColor\"><path d=\"M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6 8.6 8.6 0 1 0 20.4 14.2z\"/></svg>";
+var tb=document.getElementById('themeBtn');
+function syncTheme(){var d=document.documentElement.dataset.theme;tb.innerHTML=d==='dark'?ICON_SUN:ICON_MOON;}
+tb.addEventListener('click',function(){var d=document.documentElement.dataset.theme;var n=d==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('gcsesims-theme',n);}catch(e){}syncTheme();});
+syncTheme();
+</script>
+</body>
+</html>
